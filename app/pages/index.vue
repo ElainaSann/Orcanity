@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import gsap from 'gsap'
 import ImpactStats from '@/components/ImpactStats.vue'
-import ProfileSection from '@/components/ProfileSection.vue'
 import BlogSection from '@/components/BlogSection.vue'
-import TestimonialsSection from '@/components/TestimonialsSection.vue'
 import DownloadAppSection from '@/components/DownloadAppSection.vue'
 import LocationSection from '@/components/LocationSection.vue'
 
@@ -28,15 +26,15 @@ const impactStats = [
 
 const projects = [
   {
-    title: 'SMK Assalaam Bandung',
-    desc: 'Website sekolah lengkap dengan sistem informasi akademik, PPDB online, dan manajemen guru & siswa.',
+    title: 'Postquily',
+    desc: 'Platform media sosial karya anak bangsa (Indonesia)',
     image: 'https://images.unsplash.com/photo-1523050854058-8df90110c7f1?w=800&q=80',
     tags: ['Next.js', 'Laravel', 'MySQL'],
     link: '#'
   },
   {
-    title: 'Ruang Berita ID',
-    desc: 'Portal berita online dengan sistem manajemen konten, kategori berita, dan iklan terintegrasi.',
+    title: 'Ajarin',
+    desc: 'Platform edukasi online yang ter integrasi Artificial Intelegent',
     image: 'https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=800&q=80',
     tags: ['Nuxt.js', 'WordPress', 'Tailwind'],
     link: '#'
@@ -230,10 +228,6 @@ onMounted(() => {
     </section>
 
     <DownloadAppSection />
-
-    <ProfileSection />
-
-    <TestimonialsSection />
 
     <BlogSection />
 
