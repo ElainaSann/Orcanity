@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
   const entries = posts.map((post) => {
     const url = `${baseUrl}${post.path ?? '/blog'}`
     const published = post.date ? new Date(post.date).toISOString() : new Date().toISOString()
-    const author = post.authors?.[0]?.name ?? 'KaryaSilo'
+    const author = post.authors?.[0]?.name ?? 'Swarasa'
 
     return `
   <entry>
@@ -36,13 +36,13 @@ export default defineEventHandler(async (event) => {
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>KaryaSilo Blog</title>
-  <subtitle>Tips, tutorial, dan info seputar web development dari KaryaSilo.</subtitle>
+  <title>Swarasa Blog</title>
+  <subtitle>Tips, tutorial, dan info seputar web development dari Swarasa.</subtitle>
   <link href="${baseUrl}/blog"/>
   <link rel="self" href="${baseUrl}/atom.xml" type="application/atom+xml"/>
   <id>${baseUrl}/</id>
   <updated>${updated}</updated>
-  <author><name>KaryaSilo</name><email>halo@karyasilo.dev</email></author>
+  <author><name>Swarasa</name><email>halo@karyasilo.dev</email></author>
   <icon>${baseUrl}/logo.png</icon>
   ${entries}
 </feed>`

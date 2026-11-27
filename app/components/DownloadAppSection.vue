@@ -1,120 +1,202 @@
 <script setup lang="ts">
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-if (process.client) {
-  gsap.registerPlugin(ScrollTrigger)
-}
-
-const sectionRef = ref<HTMLElement | null>(null)
-
-const techStack = [
-  { name: 'Vue.js / Nuxt.js', desc: 'Frontend framework modern & powerfull' },
-  { name: 'React / Next.js', desc: 'SPA & SSR dengan performa tinggi' },
-  { name: 'Laravel / PHP', desc: 'Backend handal & API development' },
-  { name: 'Tailwind / Bootstrap', desc: 'Styling cepat & responsif' },
-  { name: 'MySQL / MongoDB', desc: 'Database relasional & NoSQL' },
-  { name: 'GSAP / Framer Motion', desc: 'Animasi web yang halus & engaging' }
+const ecosystemItems = [
+  {
+    id: 'web-app',
+    name: 'Swara Web',
+    icon: 'i-lucide-globe',
+    desc: 'Platform web modern dengan performa tinggi, SEO-friendly, dan arsitektur yang siap berkembang untuk kebutuhan bisnis maupun komunitas.'
+  },
+  {
+    id: 'mobile-app',
+    name: 'Application Scenario',
+    icon: 'i-lucide-smartphone',
+    desc: 'Ekosistem aplikasi yang fleksibel untuk berbagai skenario penggunaan — mulai dari portal berita, platform sosial, hingga layanan digital terintegrasi.'
+  },
+  {
+    id: 'design-system',
+    name: 'Swara UI',
+    icon: 'i-lucide-layout-grid',
+    desc: 'Sistem desain antarmuka yang konsisten, bersih, dan responsif di berbagai ukuran layar untuk pengalaman pengguna yang optimal.'
+  },
+  {
+    id: 'cloud-infra',
+    name: 'Swara Cloud',
+    icon: 'i-lucide-cloud',
+    desc: 'Infrastruktur server dan deployment yang handal, cepat, dan aman untuk menjaga stabilitas seluruh layanan digital Anda.'
+  },
+  {
+    id: 'data-engine',
+    name: 'Swara Data',
+    icon: 'i-lucide-database',
+    desc: 'Pengelolaan basis data terstruktur dan real-time untuk analitik, manajemen konten, dan sinkronisasi data skala besar.'
+  },
+  {
+    id: 'security',
+    name: 'Swara Shield',
+    icon: 'i-lucide-shield-check',
+    desc: 'Lapisan keamanan modern untuk melindungi privasi pengguna, integritas data, dan keandalan akses sistem.'
+  },
+  {
+    id: 'api-hub',
+    name: 'Swara API',
+    icon: 'i-lucide-cpu',
+    desc: 'Konektivitas layanan terpadu yang memudahkan integrasi antar modul, aplikasi pihak ketiga, dan automasi alur kerja.'
+  },
+  {
+    id: 'ai-lab',
+    name: 'Swara AI',
+    icon: 'i-lucide-sparkles',
+    desc: 'Integrasi kecerdasan buatan untuk otomasi cerdas, pencarian pintar, dan personalisasi pengalaman pengguna.'
+  },
+  {
+    id: 'analytics',
+    name: 'Swara Scan',
+    icon: 'i-lucide-box',
+    desc: 'Pemantauan performa aplikasi, trafik pengunjung, dan metrik pertumbuhan secara real-time dalam satu dasbor.'
+  }
 ]
 
-onMounted(async () => {
-  await nextTick()
-  if (!sectionRef.value) return
+const activeId = ref('mobile-app')
 
-  const ctx = gsap.context(() => {
-    gsap.from(".text-split", {
-      scrollTrigger: {
-        trigger: sectionRef.value,
-        start: "top 85%",
-      },
-      y: 30,
-      opacity: 0,
-      duration: 1.5,
-      stagger: 0.1,
-      ease: "power4.out"
-    })
-  }, sectionRef.value)
+const activeItem = computed(() =>
+  ecosystemItems.find(item => item.id === activeId.value) || ecosystemItems[0]
+)
 
-  onUnmounted(() => ctx.revert())
-})
+const columns = computed(() => [
+  ecosystemItems.slice(0, 3),
+  ecosystemItems.slice(3, 6),
+  ecosystemItems.slice(6, 9)
+])
 </script>
 
 <template>
-  <section
-    ref="sectionRef"
-    class="relative py-24 md:py-32 bg-white border-b border-gray-100 overflow-hidden"
-  >
-    <div class="absolute inset-0 pointer-events-none overflow-hidden">
-      <svg class="absolute w-full h-full opacity-[0.03]" viewBox="0 0 1000 1000" preserveAspectRatio="none">
-        <defs>
-          <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grid-pattern)" />
-      </svg>
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary-500/5 blur-[150px] rounded-full pointer-events-none" />
-    </div>
-
+  <section class="relative bg-[#F8F9FB] border-b border-zinc-200 overflow-hidden">
     <UContainer class="relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-
-        <div class="lg:col-span-6 space-y-8">
-          <div class="space-y-6">
-            <div class="text-split flex items-center gap-4">
-              <span class="w-12 h-[1px] bg-primary-500" />
-              <span class="text-[10px] font-black uppercase tracking-[0.4em] text-primary-500">Teknologi</span>
-            </div>
-
-            <h2 class="text-split text-3xl md:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
-              Teknologi Modern,<br />
-              <span class="text-primary-500">Hasil Maksimal.</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-stretch">
+        <!-- Left Info + Dotted Globe -->
+        <div class="lg:col-span-5 relative py-16 lg:py-24 flex flex-col justify-between">
+          <div class="relative z-10 space-y-10">
+            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-950">
+              Swarasa Ecosystem
             </h2>
 
-            <p class="text-split text-base md:text-lg text-gray-500 max-w-lg leading-relaxed font-medium">
-              Saya menggunakan teknologi terkini untuk memastikan website yang dibangun cepat, aman, dan mudah dikembangkan.
-            </p>
+            <div class="flex items-start gap-5">
+              <div class="w-12 h-12 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <UIcon :name="activeItem?.icon || 'i-lucide-box'" class="w-6 h-6" />
+              </div>
+
+              <div class="space-y-2.5 min-w-0">
+                <h3 class="text-xl font-bold text-zinc-950">
+                  {{ activeItem?.name }}
+                </h3>
+                <p class="text-sm text-zinc-600 leading-relaxed max-w-md">
+                  {{ activeItem?.desc }}
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div class="text-split pt-4">
-            <a
-              href="https://wa.me/6285187153883"
-              target="_blank"
-              class="group relative inline-flex items-center gap-5 px-8 py-4 bg-gray-950 text-white rounded-[20px] transition-all active:scale-95 overflow-hidden"
-            >
-              <div class="absolute inset-0 bg-primary-500/10 -translate-x-full group-hover:translate-x-0 transition-transform duration-500" />
-              <UIcon name="i-lucide-message-circle" class="w-5 h-5 relative z-10" />
-              <div class="flex flex-col relative z-10">
-                <span class="text-[9px] font-black uppercase tracking-widest opacity-50">Konsultasi via</span>
-                <span class="text-base font-black leading-none">WhatsApp Sekarang</span>
-              </div>
-            </a>
+          <!-- Decorative Dotted Globe Arc -->
+          <div class="pointer-events-none select-none mt-12 lg:mt-16 -mb-16 lg:-mb-24 -ml-6 opacity-80">
+            <svg viewBox="0 0 420 180" class="w-full max-w-[420px] h-auto" fill="none">
+              <defs>
+                <pattern id="globe-dots" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.2" fill="#DC2626" opacity="0.45" />
+                </pattern>
+                <radialGradient id="globe-fade" cx="50%" cy="100%" r="75%">
+                  <stop offset="0%" stop-color="white" stop-opacity="1" />
+                  <stop offset="70%" stop-color="white" stop-opacity="0.5" />
+                  <stop offset="100%" stop-color="white" stop-opacity="0" />
+                </radialGradient>
+                <mask id="globe-mask">
+                  <ellipse cx="210" cy="180" rx="195" ry="155" fill="url(#globe-fade)" />
+                </mask>
+              </defs>
+              <ellipse cx="210" cy="180" rx="195" ry="155" fill="url(#globe-dots)" mask="url(#globe-mask)" />
+            </svg>
           </div>
         </div>
 
-        <div class="lg:col-span-6">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Right Marquee Columns -->
+        <div class="lg:col-span-7 relative h-[460px] lg:h-[540px] overflow-hidden">
+          <!-- Top & Bottom Fade -->
+          <div class="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#F8F9FB] to-transparent z-20" />
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#F8F9FB] to-transparent z-20" />
+
+          <div class="w-full h-full grid grid-cols-2 sm:grid-cols-3 border-x border-zinc-200/80">
             <div
-              v-for="(tech, idx) in techStack"
-              :key="idx"
-              class="text-split group p-6 bg-gray-50/50 border border-gray-100 rounded-2xl hover:bg-white hover:border-primary-500/20 hover:shadow-sm transition-all duration-500"
+              v-for="(col, colIdx) in columns"
+              :key="colIdx"
+              class="relative h-full overflow-hidden border-r last:border-r-0 border-zinc-200/80"
+              :class="colIdx === 2 ? 'hidden sm:block' : ''"
             >
-              <div class="w-8 h-8 rounded-lg bg-primary-100 flex items-center justify-center mb-4 group-hover:bg-primary-500 transition-colors duration-500">
-                <UIcon name="i-lucide-check" class="w-4 h-4 text-primary-500 group-hover:text-white transition-colors" />
+              <div
+                class="marquee-track flex flex-col divide-y divide-zinc-200/80"
+                :class="colIdx === 1 ? 'marquee-down' : 'marquee-up'"
+              >
+                <button
+                  v-for="(item, idx) in [...col, ...col]"
+                  :key="`${item.id}-${idx}`"
+                  type="button"
+                  class="group relative flex flex-col items-center justify-center gap-3.5 px-4 py-12 text-center transition-colors duration-200 cursor-pointer shrink-0"
+                  :class="activeId === item.id
+                    ? 'bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] z-10'
+                    : 'bg-[#F8F9FB]/80 hover:bg-white/90'"
+                  @click="activeId = item.id"
+                  @mouseenter="activeId = item.id"
+                >
+                  <div
+                    class="w-12 h-12 rounded-xl flex items-center justify-center transition-colors duration-200"
+                    :class="activeId === item.id
+                      ? 'bg-red-600 text-white'
+                      : 'bg-red-500/90 text-white/95 group-hover:bg-red-600'"
+                  >
+                    <UIcon :name="item.icon" class="w-6 h-6" />
+                  </div>
+                  <span
+                    class="text-xs sm:text-sm font-semibold transition-colors"
+                    :class="activeId === item.id ? 'text-zinc-950 font-bold' : 'text-zinc-500 group-hover:text-zinc-900'"
+                  >
+                    {{ item.name }}
+                  </span>
+                </button>
               </div>
-              <h4 class="text-sm font-bold text-gray-900 mb-1">{{ tech.name }}</h4>
-              <p class="text-xs text-gray-500">{{ tech.desc }}</p>
             </div>
           </div>
         </div>
-
       </div>
     </UContainer>
   </section>
 </template>
 
 <style scoped>
-section {
-  font-feature-settings: "cv11", "ss01", "cv01";
+@keyframes scrollUp {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.marquee-up {
+  animation: scrollUp 16s linear infinite;
+}
+
+.marquee-down {
+  animation: scrollDown 16s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 </style>

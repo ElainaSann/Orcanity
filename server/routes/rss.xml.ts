@@ -18,7 +18,7 @@ export default defineEventHandler(async (event) => {
   const items = posts.map((post) => {
     const url = `${baseUrl}${post.path ?? '/blog'}`
     const pubDate = post.date ? new Date(post.date).toUTCString() : now
-    const author = post.authors?.[0]?.name ?? 'KaryaSilo'
+    const author = post.authors?.[0]?.name ?? 'Swarasa'
     const title = escapeXml(post.title ?? 'Untitled')
     const description = escapeXml(post.description ?? '')
     const category = post.badge?.label ? `<category>${escapeXml(post.badge.label)}</category>` : ''
@@ -49,18 +49,18 @@ export default defineEventHandler(async (event) => {
   xmlns:dc="http://purl.org/dc/elements/1.1/"
 >
   <channel>
-    <title>KaryaSilo Blog</title>
+    <title>Swarasa Blog</title>
     <link>${baseUrl}/blog</link>
-    <description>Tips, tutorial, dan info seputar web development dari KaryaSilo.</description>
+    <description>Tips, tutorial, dan info seputar web development dari Swarasa.</description>
     <language>id</language>
-    <copyright>Copyright ${new Date().getFullYear()} KaryaSilo</copyright>
-    <managingEditor>halo@karyasilo.dev (KaryaSilo)</managingEditor>
-    <webMaster>halo@karyasilo.dev (KaryaSilo)</webMaster>
+    <copyright>Copyright ${new Date().getFullYear()} Swarasa</copyright>
+    <managingEditor>halo@karyasilo.dev (Swarasa)</managingEditor>
+    <webMaster>halo@karyasilo.dev (Swarasa)</webMaster>
     <lastBuildDate>${now}</lastBuildDate>
     <ttl>60</ttl>
     <image>
       <url>${baseUrl}/logo.png</url>
-      <title>KaryaSilo Blog</title>
+      <title>Swarasa Blog</title>
       <link>${baseUrl}/blog</link>
       <width>144</width>
       <height>144</height>

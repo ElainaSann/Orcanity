@@ -54,7 +54,7 @@ const onLinkEnter = (e: MouseEvent) => {
   gsap.to(el, {
     x: 8,
     scale: 1.05,
-    color: '#3B82F6',
+    color: '#EF4444',
     duration: 0.5,
     ease: "elastic.out(1, 0.5)"
   })
@@ -117,7 +117,7 @@ const onSocialMove = (e: MouseEvent) => {
     x: mouseX * 0.4,
     y: mouseY * 0.4,
     scale: 1.2,
-    color: '#3B82F6',
+    color: '#EF4444',
     duration: 0.3,
     ease: "power2.out"
   })
@@ -211,7 +211,7 @@ const onGiantMove = (e: MouseEvent) => {
 
       <div class="giant-branding relative mt-24 select-none pointer-events-none">
         <h1 class="text-[clamp(80px,25vw,400px)] font-[1000] leading-none tracking-[-0.08em] uppercase whitespace-nowrap -mb-[0.2em] transform-gpu">
-          <span class="text-gray-900">Karya</span><span class="text-primary-500">Silo</span>
+          <span class="text-gray-900">Swa</span><span class="text-primary-500">rasa</span>
         </h1>
       </div>
     </UContainer>

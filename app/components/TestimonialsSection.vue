@@ -11,13 +11,13 @@ const sectionRef = ref<HTMLElement | null>(null)
 const testimonials = [
   {
     name: "Ihsan, Owner Ruang Berita", role: "",
-    content: "KaryaSilo mengerjakan website portal berita kami dengan sangat profesional. Hasilnya mantap! loading cepat dan tampilan modern.",
+    content: "Swarasa mengerjakan website portal berita kami dengan sangat profesional. Hasilnya mantap! loading cepat dan tampilan modern.",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Ihsan",
     isDark: true, logo: "i-lucide-globe"
   },
   {
     name: "Rina Wulandari", role: "Pemilik UMKM Fashion, Semarang",
-    content: "Saya order toko online dari KaryaSilo, hasilnya memuaskan! Sekarang omzet naik karena pelanggan bisa order online 24 jam. Terima kasih KaryaSilo!",
+    content: "Saya order toko online dari Swarasa, hasilnya memuaskan! Sekarang omzet naik karena pelanggan bisa order online 24 jam. Terima kasih Swarasa!",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Rina",
     isDark: false
   },
@@ -29,7 +29,7 @@ const testimonials = [
   },
   {
     name: "Sari Indah", role: "Pemilik Klinik Kecantikan",
-    content: "Landing page klinik saya dibuat menarik dan konversinya tinggi. Banyak pelanggan baru yang datang dari website. Thank you KaryaSilo!",
+    content: "Landing page klinik saya dibuat menarik dan konversinya tinggi. Banyak pelanggan baru yang datang dari website. Thank you Swarasa!",
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sari",
     isDark: false
   },
@@ -159,7 +159,7 @@ onMounted(async () => {
 
         <div class="testi-col flex flex-col gap-6 lg:gap-8">
           <div
-            class="testi-card group p-[1.5px] bg-white/5 rounded-[25px] relative overflow-hidden preserve-3d transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(59,130,246,0.3)] shadow-2xl"
+            class="testi-card group p-[1.5px] bg-white/5 rounded-[25px] relative overflow-hidden preserve-3d transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(239,68,68,0.3)] shadow-2xl"
             @mousemove="onMouseMove($event, $el)"
             @mouseleave="onMouseLeave($el)"
           >
@@ -264,7 +264,7 @@ onMounted(async () => {
           </div>
 
           <div
-            class="testi-card group p-[1.5px] bg-white/5 rounded-[25px] relative overflow-hidden preserve-3d transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(59,130,246,0.3)] shadow-2xl"
+            class="testi-card group p-[1.5px] bg-white/5 rounded-[25px] relative overflow-hidden preserve-3d transition-shadow duration-500 hover:shadow-[0_40px_80px_-20px_rgba(239,68,68,0.3)] shadow-2xl"
             @mousemove="onMouseMove($event, $el)"
             @mouseleave="onMouseLeave($el)"
           >

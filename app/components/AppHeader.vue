@@ -80,13 +80,6 @@ onUnmounted(() => {
           >
             Blog
           </NuxtLink>
-          <a
-            href="https://wa.me/6285187153883"
-            target="_blank"
-            class="nav-enter ml-4 px-5 py-2 bg-primary-500 text-white text-xs font-bold rounded-xl hover:bg-primary-600 transition-all active:scale-95"
-          >
-            Hubungi Saya
-          </a>
         </nav>
 
         <div class="flex items-center gap-2 nav-enter">
@@ -126,13 +119,10 @@ onUnmounted(() => {
           <NuxtLink to="/blog" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
             Blog
           </NuxtLink>
-          <a href="https://wa.me/6285187153883" target="_blank" class="mob-item block py-3.5 text-sm font-semibold text-primary border-b border-border/30" @click="closeMobile">
-            Hubungi Saya →
-          </a>
         </div>
 
         <div class="mob-item px-5 py-4 border-t border-border/40 flex items-center justify-between">
-          <span class="text-xs text-muted-foreground">&copy; KaryaSilo 2026</span>
+          <span class="text-xs text-muted-foreground">&copy; Swarasa 2026</span>
         </div>
       </div>
     </div>

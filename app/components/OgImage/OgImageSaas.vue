@@ -20,7 +20,7 @@ const logoUrl = 'https://karyasilo.vercel.app/logo.png'
 <template>
   <div class="w-full h-full flex flex-col justify-center text-center bg-slate-900 p-8">
     <div class="relative flex flex-col items-center">
-      <img :src="logoUrl" width="128" height="128" style="border-radius:12px;margin-bottom:32px;" alt="KaryaSilo">
+      <img :src="logoUrl" width="128" height="128" style="border-radius:12px;margin-bottom:32px;" alt="Swarasa">
       <h1 class="text-8xl mb-4 text-white">
         {{ title }}
       </h1>

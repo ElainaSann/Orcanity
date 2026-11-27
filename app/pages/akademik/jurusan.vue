@@ -5,10 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 useSeoMeta({
- title: 'Layanan KaryaSilo',
- description: 'Layanan jasa pembuatan website, hosting, domain, game server, dan aplikasi Android dari KaryaSilo — solusi digital terpercaya di Semarang.',
- ogTitle: 'Layanan KaryaSilo — Solusi Digital Lengkap',
- ogDescription: 'Temukan layanan digital terbaik dari KaryaSilo untuk bisnis Anda.',
+ title: 'Layanan Swarasa',
+ description: 'Layanan jasa pembuatan website, hosting, domain, game server, dan aplikasi Android dari Swarasa — solusi digital terpercaya di Semarang.',
+ ogTitle: 'Layanan Swarasa — Solusi Digital Lengkap',
+ ogDescription: 'Temukan layanan digital terbaik dari Swarasa untuk bisnis Anda.',
  ogImage: '/logo.png',
  twitterCard: 'summary_large_image',
  robots: 'index, follow'

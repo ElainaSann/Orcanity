@@ -2,10 +2,10 @@
 import { useSeoMeta } from '#imports'
 
 useSeoMeta({
- title: 'Tentang KaryaSilo',
- description: 'Informasi lengkap tentang KaryaSilo — jasa pembuatan website, hosting, domain, game server, dan aplikasi Android di Semarang, Indonesia.',
- ogTitle: 'Tentang KaryaSilo — Solusi Digital Terpercaya',
- ogDescription: 'Pelajari lebih lanjut tentang KaryaSilo dan layanan digital yang kami tawarkan untuk bisnis Anda.',
+ title: 'Tentang Swarasa',
+ description: 'Informasi lengkap tentang Swarasa — jasa pembuatan website, hosting, domain, game server, dan aplikasi Android di Semarang, Indonesia.',
+ ogTitle: 'Tentang Swarasa — Solusi Digital Terpercaya',
+ ogDescription: 'Pelajari lebih lanjut tentang Swarasa dan layanan digital yang kami tawarkan untuk bisnis Anda.',
  ogImage: '/logo.png',
  twitterCard: 'summary_large_image',
  robots: 'index, follow'

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 useSeoMeta({
- title: 'Tentang - KaryaSilo',
- description: 'Kenali lebih dekat KaryaSilo — portfolio showcase website yang menampilkan berbagai proyek website profesional.',
- ogTitle: 'Tentang - KaryaSilo',
- ogDescription: 'Kenali lebih dekat KaryaSilo — portfolio showcase website profesional.',
+ title: 'Tentang - Swarasa',
+ description: 'Kenali lebih dekat Swarasa — portfolio showcase website yang menampilkan berbagai proyek website profesional.',
+ ogTitle: 'Tentang - Swarasa',
+ ogDescription: 'Kenali lebih dekat Swarasa — portfolio showcase website profesional.',
  ogImage: '/logo.png'
 })
 
@@ -13,7 +13,7 @@ const team = [
  role: 'Frontend Enginner',
  experience: 'Never Say Never',
  avatar: './team/Tsumugi.jpg',
- fallbackAvatar: 'https://ui-avatars.com/api/?name=Rakit+Dev&background=3b82f6&color=fff&size=200&bold=true',
+ fallbackAvatar: 'https://ui-avatars.com/api/?name=Rakit+Dev&background=ef4444&color=fff&size=200&bold=true',
  bio: 'Membangun produk digital dari nol hingga production. Spesialis web modern dan arsitektur server.',
  stacks: [
  { name: 'TypeScript', icon: 'i-simple-icons-typescript', color: '#3178C6' },
@@ -28,7 +28,7 @@ const team = [
  role: 'Founder & Developer',
  experience: '2+ tahun pengalaman',
  avatar: './blog/kucing.jpeg',
- fallbackAvatar: 'https://ui-avatars.com/api/?name=Web+Engineer&background=3b82f6&color=fff&size=200&bold=true',
+ fallbackAvatar: 'https://ui-avatars.com/api/?name=Web+Engineer&background=ef4444&color=fff&size=200&bold=true',
  bio: 'Spesialis UI/UX dan performa frontend. Memastikan setiap pixel tampil sempurna di semua perangkat.',
  stacks: [
  { name: 'JavaScript', icon: 'i-simple-icons-javascript', color: '#F7DF1E' },
@@ -129,7 +129,7 @@ const onImgError = (idx: number) => { imgErrors.value[idx] = true }
  <div class="max-w-2xl">
  <p class="text-xs font-mono font-bold uppercase tracking-[0.3em] text-primary-500 mb-6">Tim Kami</p>
  <h1 class="text-4xl md:text-6xl font-black tracking-tight text-gray-900 leading-[1.05] mb-6">
- Tentang<br />KaryaSilo.
+ Tentang<br />Swarasa.
  </h1>
  <p class="text-base text-gray-500 leading-relaxed max-w-lg">
  Kami adalah tim kecil yang bergerak cepat — developer, engineer, dan builder yang fokus membangun produk digital berkualitas tinggi.
