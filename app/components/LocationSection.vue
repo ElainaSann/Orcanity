@@ -1,4 +1,13 @@
 <script setup lang="ts">
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+if (import.meta.client) {
+  gsap.registerPlugin(ScrollTrigger)
+}
+
+const sectionRef = ref<HTMLElement | null>(null)
+
 const communities = [
   {
     name: 's/swarasa',
@@ -28,16 +37,39 @@ const communities = [
     link: '#'
   }
 ]
+
+onMounted(async () => {
+  await nextTick()
+  if (!sectionRef.value) return
+
+  const ctx = gsap.context(() => {
+    gsap.from('.community-reveal', {
+      scrollTrigger: {
+        trigger: sectionRef.value,
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
+      },
+      y: 30,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.15,
+      ease: 'power2.out'
+    })
+  }, sectionRef.value)
+
+  onUnmounted(() => ctx.revert())
+})
 </script>
 
 <template>
   <section
     id="community"
+    ref="sectionRef"
     class="relative py-20 md:py-28 bg-white border-b border-zinc-200 overflow-hidden"
   >
     <UContainer>
       <!-- Header -->
-      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+      <div class="community-reveal text-center max-w-2xl mx-auto mb-14 space-y-3">
         <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-950">
           Join an online community
         </h2>
@@ -52,7 +84,7 @@ const communities = [
           v-for="item in communities"
           :key="item.name"
           :href="item.link"
-          class="group block"
+          class="community-reveal group block"
         >
           <div class="relative aspect-[16/9] rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200">
             <img
@@ -87,7 +119,7 @@ const communities = [
       </div>
 
       <!-- CTA Button -->
-      <div class="mt-12 flex justify-center">
+      <div class="community-reveal mt-12 flex justify-center">
         <a
           href="https://wa.me/6285187153883"
           target="_blank"

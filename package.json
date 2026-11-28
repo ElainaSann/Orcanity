@@ -28,10 +28,12 @@
     "nuxt": "^4.4.2",
     "nuxt-og-image": "^5.1.13",
     "tailwindcss": "^4.2.2",
+    "three": "^0.187.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.15.2",
+    "@types/three": "^0.187.0",
     "eslint": "^10.1.0",
     "typescript": "^6.0.2",
     "vue-tsc": "^3.2.6"

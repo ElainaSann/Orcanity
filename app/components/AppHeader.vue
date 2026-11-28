@@ -69,16 +69,22 @@ onUnmounted(() => {
 
         <nav class="hidden lg:flex items-center gap-1">
           <NuxtLink
-            to="/"
+            to="/#portfolio"
             class="nav-enter relative text-[13px] font-medium px-4 h-16 flex items-center transition-colors duration-200 text-foreground"
           >
-            Portfolio
+            Project
           </NuxtLink>
           <NuxtLink
             to="/blog"
             class="nav-enter relative text-[13px] font-medium px-4 h-16 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200"
           >
             Blog
+          </NuxtLink>
+          <NuxtLink
+            to="/#support"
+            class="nav-enter relative text-[13px] font-medium px-4 h-16 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200"
+          >
+            Support
           </NuxtLink>
         </nav>
 
@@ -113,11 +119,14 @@ onUnmounted(() => {
         </div>
 
         <div class="flex-1 overflow-y-auto px-5 py-3">
-          <NuxtLink to="/" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
-            Portfolio
+          <NuxtLink to="/#portfolio" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
+            Project
           </NuxtLink>
           <NuxtLink to="/blog" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
             Blog
+          </NuxtLink>
+          <NuxtLink to="/#support" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
+            Support
           </NuxtLink>
         </div>
 

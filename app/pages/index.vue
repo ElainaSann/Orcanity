@@ -1,9 +1,15 @@
 <script setup lang="ts">
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ImpactStats from '@/components/ImpactStats.vue'
 import BlogSection from '@/components/BlogSection.vue'
 import DownloadAppSection from '@/components/DownloadAppSection.vue'
+import SupportSection from '@/components/SupportSection.vue'
 import LocationSection from '@/components/LocationSection.vue'
+
+if (import.meta.client) {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 useSeoMeta({
   title: 'Swarasa — Portfolio Website & Showcase Karya',
@@ -75,6 +81,7 @@ const categories = [
 ]
 
 const heroContainer = ref<HTMLElement | null>(null)
+const portfolioSection = ref<HTMLElement | null>(null)
 const filterCategory = ref<string | null>(null)
 
 const filteredProjects = computed(() => {
@@ -82,18 +89,37 @@ const filteredProjects = computed(() => {
   return projects.filter(p => p.category === filterCategory.value)
 })
 
-onMounted(() => {
+onMounted(async () => {
+  await nextTick()
+
   const ctx = gsap.context(() => {
-    gsap.to('.hero-blob', {
-      x: 'random(-80, 80)',
-      y: 'random(-80, 80)',
-      duration: 'random(8, 15)',
-      repeat: -1,
-      yoyo: true,
-      ease: 'sine.inOut',
-      stagger: 2
-    })
-  }, heroContainer.value || undefined)
+    if (heroContainer.value) {
+      gsap.to('.hero-blob', {
+        x: 'random(-80, 80)',
+        y: 'random(-80, 80)',
+        duration: 'random(8, 15)',
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        stagger: 2
+      })
+    }
+
+    if (portfolioSection.value) {
+      gsap.from('.portfolio-reveal', {
+        scrollTrigger: {
+          trigger: portfolioSection.value,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse'
+        },
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        stagger: 0.15,
+        ease: 'power2.out'
+      })
+    }
+  })
 
   onUnmounted(() => ctx.revert())
 })
@@ -141,11 +167,11 @@ onMounted(() => {
 
     <ImpactStats :stats="impactStats" />
 
-    <section id="portfolio" class="py-20 md:py-28 bg-white border-b border-zinc-200">
+    <section id="portfolio" ref="portfolioSection" class="py-20 md:py-28 bg-white border-b border-zinc-200">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
         <!-- Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
-          <div>
+          <div class="portfolio-reveal">
             <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.08] mb-3">
               Apa yang telah kami<br />
               kembangkan?
@@ -156,7 +182,7 @@ onMounted(() => {
           </div>
 
           <button
-            class="self-start md:self-auto px-6 py-2.5 rounded-full border border-zinc-300 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors cursor-pointer shrink-0"
+            class="portfolio-reveal self-start md:self-auto px-6 py-2.5 rounded-full border border-zinc-300 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors cursor-pointer shrink-0"
             @click="filterCategory = null"
           >
             Tampilkan Semua
@@ -164,7 +190,7 @@ onMounted(() => {
         </div>
 
         <!-- Terminal / Explorer Grid (Light Black & White) -->
-        <div class="border border-zinc-200 bg-white">
+        <div class="portfolio-reveal border border-zinc-200 bg-white">
           <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] lg:divide-x divide-zinc-200">
             <!-- Left Sidebar (Desktop only) -->
             <aside class="hidden lg:flex flex-col">
@@ -179,21 +205,21 @@ onMounted(() => {
 
               <div class="flex flex-col border-t border-zinc-200 divide-y divide-zinc-200">
                 <button
-                  class="w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-semibold transition-colors cursor-pointer"
-                  :class="filterCategory === null ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'"
+                  class="group w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-semibold transition-colors cursor-pointer"
+                  :class="filterCategory === null ? 'bg-red-500 text-white' : 'bg-white text-zinc-700 hover:bg-red-50 hover:text-red-600'"
                   @click="filterCategory = null"
                 >
-                  <UIcon name="i-lucide-layout-grid" class="w-4 h-4 shrink-0" :class="filterCategory === null ? 'text-white' : 'text-zinc-500'" />
+                  <UIcon name="i-lucide-layout-grid" class="w-4 h-4 shrink-0 transition-colors" :class="filterCategory === null ? 'text-white' : 'text-zinc-500 group-hover:text-red-500'" />
                   <span>Semua</span>
                 </button>
                 <button
                   v-for="cat in categories"
                   :key="cat.name"
-                  class="w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-semibold transition-colors cursor-pointer"
-                  :class="filterCategory === cat.name ? 'bg-zinc-950 text-white' : 'bg-white text-zinc-700 hover:bg-zinc-100 hover:text-zinc-950'"
+                  class="group w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-semibold transition-colors cursor-pointer"
+                  :class="filterCategory === cat.name ? 'bg-red-500 text-white' : 'bg-white text-zinc-700 hover:bg-red-50 hover:text-red-600'"
                   @click="filterCategory = cat.name"
                 >
-                  <UIcon :name="cat.icon" class="w-4 h-4 shrink-0" :class="filterCategory === cat.name ? 'text-white' : 'text-zinc-500'" />
+                  <UIcon :name="cat.icon" class="w-4 h-4 shrink-0 transition-colors" :class="filterCategory === cat.name ? 'text-white' : 'text-zinc-500 group-hover:text-red-500'" />
                   <span>{{ cat.name }}</span>
                 </button>
               </div>
@@ -213,7 +239,7 @@ onMounted(() => {
                   <div class="flex lg:hidden items-center gap-1.5">
                     <button
                       class="px-3.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer"
-                      :class="filterCategory === null ? 'bg-zinc-950 text-white' : 'text-zinc-600 hover:text-zinc-950'"
+                      :class="filterCategory === null ? 'bg-red-500 text-white' : 'text-zinc-600 hover:bg-red-50 hover:text-red-600'"
                       @click="filterCategory = null"
                     >
                       Semua
@@ -222,7 +248,7 @@ onMounted(() => {
                       v-for="cat in categories"
                       :key="cat.name"
                       class="px-3.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer"
-                      :class="filterCategory === cat.name ? 'bg-zinc-950 text-white' : 'text-zinc-600 hover:text-zinc-950'"
+                      :class="filterCategory === cat.name ? 'bg-red-500 text-white' : 'text-zinc-600 hover:bg-red-50 hover:text-red-600'"
                       @click="filterCategory = cat.name"
                     >
                       {{ cat.name }}
@@ -274,6 +300,8 @@ onMounted(() => {
     <DownloadAppSection />
 
     <BlogSection />
+
+    <SupportSection />
 
     <LocationSection />
   </main>
