@@ -2,7 +2,7 @@
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-if (process.client) {
+if (import.meta.client) {
   gsap.registerPlugin(ScrollTrigger)
 }
 
@@ -20,17 +20,17 @@ onMounted(async () => {
   if (!sectionRef.value) return
 
   const ctx = gsap.context(() => {
-    gsap.from(".blog-reveal", {
+    gsap.from('.blog-reveal', {
       scrollTrigger: {
         trigger: sectionRef.value,
-        start: "top 85%",
-        toggleActions: "play none none reverse"
+        start: 'top 85%',
+        toggleActions: 'play none none reverse'
       },
       y: 30,
       opacity: 0,
       duration: 1,
       stagger: 0.15,
-      ease: "power2.out"
+      ease: 'power2.out'
     })
   }, sectionRef.value)
 
@@ -41,23 +41,23 @@ onMounted(async () => {
 <template>
   <section
     ref="sectionRef"
-    class="py-24 bg-gray-50/30 border-b border-gray-100"
+    class="py-24 bg-[#06070B] border-b border-white/[0.08]"
   >
     <UContainer>
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div class="blog-reveal max-w-2xl">
-          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 leading-tight">
-            Blog & <br class="hidden md:block"/> Informasi Terbaru
+          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            Blog &amp; <br class="hidden md:block" /> Informasi Terbaru
           </h2>
         </div>
 
         <div class="blog-reveal">
           <UButton
-            to="/blog"
+            to="/blog/"
             color="neutral"
             variant="ghost"
             trailing-icon="i-lucide-arrow-right"
-            class="font-bold hover:text-primary-500 transition-colors"
+            class="font-bold text-zinc-300 hover:text-blue-400 transition-colors"
           >
             Lihat Semua Artikel
           </UButton>
@@ -71,14 +71,14 @@ onMounted(async () => {
           class="blog-reveal group"
         >
           <NuxtLink :to="post.path" class="block space-y-4">
-            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-gray-100 border border-gray-100">
+            <div class="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#10131C] border border-white/[0.08]">
               <img
                 v-if="post.image"
                 :src="post.image.src"
                 :alt="post.title"
                 class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-gray-950/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#06070B]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
 
             <div class="space-y-2">
@@ -86,16 +86,16 @@ onMounted(async () => {
                 <UBadge v-if="post.badge" variant="subtle" size="xs" color="neutral" class="font-bold uppercase tracking-wider">
                   {{ post.badge.label }}
                 </UBadge>
-                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">
+                <span v-if="post.date" class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest">
                   {{ new Date(post.date).toLocaleDateString('id-ID', { year: 'numeric', month: 'short', day: 'numeric' }) }}
                 </span>
               </div>
 
-              <h4 class="text-lg font-bold text-gray-900 group-hover:text-primary-500 transition-colors line-clamp-2">
+              <h4 class="text-lg font-bold text-zinc-100 group-hover:text-blue-400 transition-colors line-clamp-2">
                 {{ post.title }}
               </h4>
 
-              <p class="text-sm text-gray-500 line-clamp-2 leading-relaxed">
+              <p class="text-sm text-zinc-400 line-clamp-2 leading-relaxed">
                 {{ post.description }}
               </p>
             </div>

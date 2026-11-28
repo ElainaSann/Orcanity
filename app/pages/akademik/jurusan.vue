@@ -5,10 +5,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 useSeoMeta({
- title: 'Layanan Swarasa',
- description: 'Layanan jasa pembuatan website, hosting, domain, game server, dan aplikasi Android dari Swarasa — solusi digital terpercaya di Semarang.',
- ogTitle: 'Layanan Swarasa — Solusi Digital Lengkap',
- ogDescription: 'Temukan layanan digital terbaik dari Swarasa untuk bisnis Anda.',
+ title: 'Layanan Orcanity',
+ description: 'Layanan jasa pembuatan website, hosting, domain, game server, dan aplikasi Android dari Orcanity — solusi digital terpercaya di Semarang.',
+ ogTitle: 'Layanan Orcanity — Solusi Digital Lengkap',
+ ogDescription: 'Temukan layanan digital terbaik dari Orcanity untuk bisnis Anda.',
  ogImage: '/logo.png',
  twitterCard: 'summary_large_image',
  robots: 'index, follow'

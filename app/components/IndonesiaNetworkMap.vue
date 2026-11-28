@@ -7,7 +7,6 @@ let animationFrameId: number | null = null
 let renderer: THREE.WebGLRenderer | null = null
 let resizeObserver: ResizeObserver | null = null
 
-// Simplified real [lon, lat] polygons for major Indonesian islands
 const islands: Array<{ name: string, coords: [number, number][] }> = [
   {
     name: 'Sumatra',
@@ -87,7 +86,6 @@ const islands: Array<{ name: string, coords: [number, number][] }> = [
   }
 ]
 
-// Network hub cities [lon, lat]
 const hubs: Array<{ name: string, coords: [number, number] }> = [
   { name: 'Banda Aceh', coords: [95.32, 5.55] },
   { name: 'Medan', coords: [98.67, 3.59] },
@@ -140,42 +138,27 @@ onMounted(() => {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   el.appendChild(renderer.domElement)
 
-  // Lighting
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.85)
+  const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.8)
   scene.add(ambientLight)
 
-  const dirLight = new THREE.DirectionalLight(0xffffff, 1.1)
+  const dirLight = new THREE.DirectionalLight(0x93c5fd, 1.15)
   dirLight.position.set(4, -6, 10)
   scene.add(dirLight)
 
-  const redGlowLight = new THREE.PointLight(0xef4444, 1.4, 20)
-  redGlowLight.position.set(0, 0, 4)
-  scene.add(redGlowLight)
+  const blueGlowLight = new THREE.PointLight(0x3b82f6, 1.8, 22)
+  blueGlowLight.position.set(0, 0, 4)
+  scene.add(blueGlowLight)
 
-  // Root group for Indonesia map & network threads
   const mapGroup = new THREE.Group()
   mapGroup.rotation.x = -0.18
   scene.add(mapGroup)
 
-  // Subtle base grid
-  const gridHelper = new THREE.GridHelper(14, 22, 0xfecaca, 0xf4f4f5)
-  gridHelper.rotation.x = Math.PI / 2
-  gridHelper.position.z = -0.05
-  mapGroup.add(gridHelper)
-
-  // Extrude Indonesian islands in red
   const islandMaterial = new THREE.MeshStandardMaterial({
-    color: 0xdc2626,
-    emissive: 0x7f1d1d,
-    emissiveIntensity: 0.35,
+    color: 0x2563eb,
+    emissive: 0x1e3a8a,
+    emissiveIntensity: 0.48,
     roughness: 0.35,
-    metalness: 0.15
-  })
-
-  const wireMaterial = new THREE.LineBasicMaterial({
-    color: 0xfca5a5,
-    transparent: true,
-    opacity: 0.55
+    metalness: 0.2
   })
 
   islands.forEach((island) => {
@@ -197,19 +180,14 @@ onMounted(() => {
 
     const mesh = new THREE.Mesh(extrudeGeo, islandMaterial)
     mapGroup.add(mesh)
-
-    const edges = new THREE.EdgesGeometry(extrudeGeo)
-    const line = new THREE.LineSegments(edges, wireMaterial)
-    mapGroup.add(line)
   })
 
-  // Hub nodes
   const hubPositions: THREE.Vector3[] = []
   const nodeGeo = new THREE.SphereGeometry(0.085, 16, 16)
-  const nodeMat = new THREE.MeshBasicMaterial({ color: 0xef4444 })
+  const nodeMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa })
   const ringGeo = new THREE.RingGeometry(0.11, 0.16, 24)
   const ringMat = new THREE.MeshBasicMaterial({
-    color: 0xf87171,
+    color: 0x93c5fd,
     side: THREE.DoubleSide,
     transparent: true,
     opacity: 0.75
@@ -232,12 +210,11 @@ onMounted(() => {
     pulseRings.push(ring)
   })
 
-  // 3D Network Threads (Arcs + moving data pulses)
   const curves: THREE.QuadraticBezierCurve3[] = []
   const arcMaterial = new THREE.LineBasicMaterial({
-    color: 0xef4444,
+    color: 0x3b82f6,
     transparent: true,
-    opacity: 0.65
+    opacity: 0.7
   })
 
   connections.forEach(([startIdx, endIdx]) => {
@@ -258,15 +235,14 @@ onMounted(() => {
     mapGroup.add(arcLine)
   })
 
-  // Travelling pulse particles along network threads
   const pulseCount = curves.length
   const pulsePositions = new Float32Array(pulseCount * 3)
   const pulseGeo = new THREE.BufferGeometry()
   pulseGeo.setAttribute('position', new THREE.BufferAttribute(pulsePositions, 3))
 
   const pulseMat = new THREE.PointsMaterial({
-    color: 0x991b1b,
-    size: 0.13,
+    color: 0xe0f2fe,
+    size: 0.14,
     transparent: true,
     opacity: 0.95
   })
@@ -274,7 +250,6 @@ onMounted(() => {
   const pulsePoints = new THREE.Points(pulseGeo, pulseMat)
   mapGroup.add(pulsePoints)
 
-  // Pointer drag interaction
   let isDragging = false
   let prevX = 0
   let prevY = 0
@@ -306,7 +281,6 @@ onMounted(() => {
   window.addEventListener('pointermove', onPointerMove)
   window.addEventListener('pointerup', onPointerUp)
 
-  // Responsive resize
   resizeObserver = new ResizeObserver((entries) => {
     for (const entry of entries) {
       const w = entry.contentRect.width
@@ -320,14 +294,12 @@ onMounted(() => {
   })
   resizeObserver.observe(el)
 
-  // Animation loop
   const clock = new THREE.Clock()
 
   const animate = () => {
     animationFrameId = requestAnimationFrame(animate)
     const elapsed = clock.getElapsedTime()
 
-    // Gentle idle sway when not dragging
     if (!isDragging) {
       targetRotY = Math.sin(elapsed * 0.45) * 0.14
     }
@@ -335,13 +307,11 @@ onMounted(() => {
     mapGroup.rotation.y += (targetRotY - mapGroup.rotation.y) * 0.06
     mapGroup.rotation.x += (targetRotX - mapGroup.rotation.x) * 0.06
 
-    // Pulse hub rings
     pulseRings.forEach((ring, i) => {
       const scale = 1 + Math.sin(elapsed * 2.5 + i * 0.5) * 0.25
       ring.scale.set(scale, scale, 1)
     })
 
-    // Move pulse particles along network arcs
     const posAttr = pulseGeo.getAttribute('position') as THREE.BufferAttribute
     curves.forEach((curve, i) => {
       const t = (elapsed * 0.38 + i * 0.17) % 1
@@ -368,19 +338,10 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative w-full aspect-[4/3] rounded-2xl border border-zinc-200 bg-gradient-to-br from-white via-red-50/30 to-zinc-50 overflow-hidden shadow-sm">
+  <div class="relative w-full aspect-[4/3] rounded-2xl border border-white/[0.08] bg-[#080B14] overflow-hidden">
     <div
       ref="containerRef"
       class="w-full h-full cursor-grab active:cursor-grabbing"
     />
-    <div class="pointer-events-none absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono text-zinc-500">
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/85 border border-zinc-200 shadow-xs">
-        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-        <span class="font-semibold text-zinc-700">Indonesia Creator Network</span>
-      </span>
-      <span class="hidden sm:inline px-2.5 py-1 rounded-full bg-white/85 border border-zinc-200">
-        Drag to rotate 3D
-      </span>
-    </div>
   </div>
 </template>

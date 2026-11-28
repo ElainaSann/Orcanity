@@ -1,92 +1,58 @@
 <script setup lang="ts">
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-if (import.meta.client) {
-  gsap.registerPlugin(ScrollTrigger)
-}
-
-const sectionRef = ref<HTMLElement | null>(null)
-
 const communities = [
   {
-    name: 's/swarasa',
-    desc: 'All things Swarasa',
+    name: 'o/orcanity',
+    desc: 'All things Orcanity',
     members: '+12.5K members',
-    banner: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80',
+    banner: '/blog/nuxt.png',
     icon: 'i-lucide-sparkles',
-    badgeClass: 'bg-zinc-100 text-zinc-950 border-zinc-200',
-    link: '#'
+    badgeClass: 'bg-white/10 text-white border-white/15',
+    link: '/team/'
   },
   {
-    name: 's/swarasacommunity',
+    name: 'o/orcanitycommunity',
     desc: 'Diskusi produk & kolaborasi',
     members: '+8.4K members',
-    banner: 'https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&q=80',
+    banner: '/blog/stack.png',
     icon: 'i-lucide-users',
-    badgeClass: 'bg-zinc-950 text-red-500 border-zinc-950',
-    link: '#'
+    badgeClass: 'bg-[#0E1320] text-blue-400 border-blue-500/30',
+    link: '/products'
   },
   {
-    name: 's/swarasadev',
-    desc: 'Focused on Swarasa development',
+    name: 'o/orcanitydev',
+    desc: 'Focused on Orcanity development',
     members: '+4.2K members',
-    banner: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80',
+    banner: '/blog/ts.png',
     icon: 'i-lucide-code-2',
-    badgeClass: 'bg-red-600 text-white border-red-600',
-    link: '#'
+    badgeClass: 'bg-blue-600 text-white border-blue-500',
+    link: '/blog/'
   }
 ]
-
-onMounted(async () => {
-  await nextTick()
-  if (!sectionRef.value) return
-
-  const ctx = gsap.context(() => {
-    gsap.from('.community-reveal', {
-      scrollTrigger: {
-        trigger: sectionRef.value,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 30,
-      opacity: 0,
-      duration: 1,
-      stagger: 0.15,
-      ease: 'power2.out'
-    })
-  }, sectionRef.value)
-
-  onUnmounted(() => ctx.revert())
-})
 </script>
 
 <template>
   <section
     id="community"
-    ref="sectionRef"
-    class="relative py-20 md:py-28 bg-white border-b border-zinc-200 overflow-hidden"
+    class="relative py-20 md:py-28 bg-[#06070B] border-b border-white/[0.08] overflow-hidden scroll-mt-16"
   >
     <UContainer>
-      <!-- Header -->
-      <div class="community-reveal text-center max-w-2xl mx-auto mb-14 space-y-3">
-        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-950">
+      <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+        <h2 class="text-3xl md:text-5xl font-semibold tracking-[-0.025em] text-white">
           Join an online community
         </h2>
-        <p class="text-sm md:text-base text-zinc-600 leading-relaxed">
-          Temukan komunitas Anda dan berpartisipasi bersama developer, kreator, serta penggiat teknologi di ekosistem Swarasa.
+        <p class="text-sm md:text-base text-zinc-400 leading-relaxed">
+          Temukan komunitas Anda dan berpartisipasi bersama developer, kreator, serta penggiat teknologi di ekosistem Orcanity.
         </p>
       </div>
 
-      <!-- 3-Column Community Grid -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <a
+        <NuxtLink
           v-for="item in communities"
           :key="item.name"
-          :href="item.link"
-          class="community-reveal group block"
+          :to="item.link"
+          class="group block"
         >
-          <div class="relative aspect-[16/9] rounded-xl overflow-hidden bg-zinc-100 border border-zinc-200">
+          <div class="relative aspect-[16/9] rounded-xl overflow-hidden bg-[#10131C] border border-white/[0.08]">
             <img
               :src="item.banner"
               :alt="item.name"
@@ -104,10 +70,10 @@ onMounted(async () => {
             </div>
 
             <div class="min-w-0">
-              <h3 class="text-lg font-extrabold text-zinc-950 group-hover:text-red-600 transition-colors truncate">
+              <h3 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors truncate">
                 {{ item.name }}
               </h3>
-              <p class="text-xs sm:text-sm text-zinc-600 mt-0.5">
+              <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
                 {{ item.desc }}
               </p>
               <p class="text-xs font-medium text-zinc-500 mt-1">
@@ -115,17 +81,16 @@ onMounted(async () => {
               </p>
             </div>
           </div>
-        </a>
+        </NuxtLink>
       </div>
 
-      <!-- CTA Button -->
-      <div class="community-reveal mt-12 flex justify-center">
+      <div class="mt-12 flex justify-center">
         <a
           href="https://wa.me/6285187153883"
           target="_blank"
-          class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-bold shadow-sm transition-all active:scale-95"
+          class="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold transition-colors"
         >
-          See all communities
+          Hubungi Komunitas
         </a>
       </div>
     </UContainer>

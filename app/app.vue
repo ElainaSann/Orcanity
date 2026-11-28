@@ -1,21 +1,21 @@
 <script setup lang="ts">
 const route = useRoute()
 
-const canonicalUrl = computed(() => `https://karyasilo.vercel.app${route.path}`)
+const canonicalUrl = computed(() => `https://orcanity.vercel.app${route.path}`)
 
 useHead(() => ({
   meta: [
     { charset: 'utf-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-    { key: 'theme-color', name: 'theme-color', content: 'white' },
-    { name: 'application-name', content: 'Swarasa' },
-    { name: 'author', content: 'Swarasa' },
+    { key: 'theme-color', name: 'theme-color', content: '#06070B' },
+    { name: 'application-name', content: 'Orcanity' },
+    { name: 'author', content: 'Orcanity' },
     { name: 'robots', content: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' },
-    { name: 'generator', content: 'Swarasa Portfolio 1.0' },
+    { name: 'generator', content: 'Orcanity Portfolio 1.0' }
   ],
 
   link: [
-    { rel: 'canonical', href: canonicalUrl.value },
+    { rel: 'canonical', href: canonicalUrl.value }
   ],
 
   script: [
@@ -24,9 +24,9 @@ useHead(() => ({
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'Swarasa',
-        url: 'https://karyasilo.vercel.app',
-        description: 'Portfolio showcase website karya Silo Kusuma — menampilkan berbagai proyek website profesional.',
+        name: 'Orcanity',
+        url: 'https://orcanity.vercel.app',
+        description: 'Portfolio showcase website Orcanity — menampilkan berbagai proyek website profesional dan sistem digital terpadu.',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Semarang',
@@ -40,42 +40,32 @@ useHead(() => ({
           availableLanguage: 'Indonesian'
         },
         sameAs: [
-          'https://github.com/SiloKusuma'
+          'https://github.com/ElainaSann'
         ]
       })
-    },
+    }
   ],
 
   htmlAttrs: {
     lang: 'id',
+    class: 'dark'
   }
 }))
 
 useSeoMeta({
-  titleTemplate: '%s - Swarasa',
+  titleTemplate: '%s - Orcanity',
   ogImage: '/logo.png',
   twitterImage: '/logo.png',
   twitterCard: 'summary_large_image'
 })
-
-const links = [{
-  label: 'Portofolio',
-  icon: 'i-lucide-folder',
-  to: '/'
-}, {
-  label: 'Blog',
-  icon: 'i-lucide-pencil',
-  to: '/blog'
-}]
 </script>
 
 <template>
   <UApp>
-    <NuxtLoadingIndicator />
+    <NuxtLoadingIndicator color="#3B82F6" />
 
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
-
   </UApp>
 </template>

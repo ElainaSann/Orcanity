@@ -1,97 +1,89 @@
 <script setup lang="ts">
-import gsap from 'gsap'
+const route = useRoute()
+const router = useRouter()
 
 const mobileOpen = ref(false)
-const expandedMobile = ref<string | null>(null)
 
-const headerEl = ref<HTMLElement>()
-const mobileOverlay = ref<HTMLElement>()
-const mobilePanel = ref<HTMLElement>()
+const navItems = [
+  { label: 'Projects', to: '/#portfolio', hash: '#portfolio' },
+  { label: 'Products', to: '/products', match: '/products' },
+  { label: 'Team', to: '/team/', match: '/team' },
+  { label: 'Blog', to: '/blog/', match: '/blog' },
+  { label: 'Pricing', to: '/pricing', match: '/pricing' },
+  { label: 'Support', to: '/#support', hash: '#support' }
+]
 
-let ctx: gsap.Context | null = null
-
-const openMobile = () => {
-  mobileOpen.value = true
-  document.body.style.overflow = 'hidden'
-  nextTick(() => {
-    if (mobileOverlay.value) {
-      gsap.fromTo(mobileOverlay.value, { opacity: 0 }, { opacity: 1, duration: 0.3 })
-    }
-    if (mobilePanel.value) {
-      gsap.fromTo(mobilePanel.value, { x: '100%' }, { x: '0%', duration: 0.4, ease: 'power3.out' })
-      gsap.fromTo(mobilePanel.value.querySelectorAll('.mob-item'),
-        { opacity: 0, x: 20 },
-        { opacity: 1, x: 0, stagger: 0.04, duration: 0.3, ease: 'power2.out', delay: 0.15 }
-      )
-    }
-  })
+const isActive = (item: { to: string, match?: string }) => {
+  if (!item.match) return false
+  return route.path.startsWith(item.match)
 }
 
-const closeMobile = () => {
-  if (mobilePanel.value) {
-    gsap.to(mobilePanel.value, { x: '100%', duration: 0.3, ease: 'power3.in' })
+const handleNavClick = async (e: MouseEvent, item: { to: string, hash?: string }) => {
+  mobileOpen.value = false
+  if (item.hash && route.path === '/') {
+    e.preventDefault()
+    const target = document.querySelector(item.hash)
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 72
+      window.scrollTo({ top, behavior: 'smooth' })
+    }
+    return
   }
-  if (mobileOverlay.value) {
-    gsap.to(mobileOverlay.value, {
-      opacity: 0, duration: 0.25, delay: 0.05,
-      onComplete: () => {
-        mobileOpen.value = false
-        document.body.style.overflow = ''
-      }
-    })
+  if (item.hash) {
+    e.preventDefault()
+    await router.push(item.to)
   }
 }
 
-onMounted(() => {
-  ctx = gsap.context(() => {
-    gsap.from('.nav-enter', {
-      opacity: 0, y: -8, stagger: 0.04, duration: 0.5, ease: 'power2.out', delay: 0.1
-    })
-  }, headerEl.value!)
+watch(mobileOpen, (open) => {
+  if (import.meta.client) {
+    document.body.style.overflow = open ? 'hidden' : ''
+  }
 })
 
 onUnmounted(() => {
-  ctx?.revert()
-  document.body.style.overflow = ''
+  if (import.meta.client) {
+    document.body.style.overflow = ''
+  }
 })
 </script>
 
 <template>
-  <header
-    ref="headerEl"
-    class="sticky top-0 z-50 w-full border-b border-zinc-200 bg-white/95 backdrop-blur-md"
-  >
-    <div class="max-w-7xl mx-auto border-x border-zinc-200/80">
+  <header class="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#06070B]/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto border-x border-white/[0.08]">
       <div class="flex items-center justify-between h-16 px-5 sm:px-6">
-        <NuxtLink to="/" class="nav-enter shrink-0 flex items-center gap-3">
+        <NuxtLink to="/" class="shrink-0 flex items-center gap-3">
           <AppLogo class="h-8 w-auto" />
         </NuxtLink>
 
-        <nav class="hidden lg:flex items-center gap-1">
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-1">
           <NuxtLink
-            to="/#portfolio"
-            class="nav-enter relative text-[13px] font-medium px-4 h-16 flex items-center transition-colors duration-200 text-foreground"
+            v-for="item in navItems"
+            :key="item.label"
+            :to="item.to"
+            class="relative text-[13px] font-medium px-4 h-16 flex items-center transition-colors duration-150"
+            :class="isActive(item) ? 'text-white' : 'text-zinc-400 hover:text-white'"
+            @click="handleNavClick($event, item)"
           >
-            Project
-          </NuxtLink>
-          <NuxtLink
-            to="/blog"
-            class="nav-enter relative text-[13px] font-medium px-4 h-16 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200"
-          >
-            Blog
-          </NuxtLink>
-          <NuxtLink
-            to="/#support"
-            class="nav-enter relative text-[13px] font-medium px-4 h-16 flex items-center text-muted-foreground hover:text-foreground transition-colors duration-200"
-          >
-            Support
+            {{ item.label }}
           </NuxtLink>
         </nav>
 
-        <div class="flex items-center gap-2 nav-enter">
+        <div class="flex items-center gap-2">
+          <NuxtLink
+            to="/#support"
+            class="hidden lg:inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/15 bg-[#0D111A] text-xs font-medium text-zinc-200 hover:border-blue-500/60 hover:text-white transition-colors"
+            @click="handleNavClick($event, { to: '/#support', hash: '#support' })"
+          >
+            Hubungi Kami
+          </NuxtLink>
+
           <button
-            class="lg:hidden p-2 rounded-lg hover:bg-muted/50 transition-colors"
-            @click="openMobile"
+            type="button"
+            class="lg:hidden p-2 rounded-lg text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Menu"
+            :aria-expanded="mobileOpen"
+            @click="mobileOpen = true"
           >
             <UIcon name="i-lucide-menu" class="w-5 h-5" />
           </button>
@@ -103,35 +95,39 @@ onUnmounted(() => {
   <Teleport to="body">
     <div v-if="mobileOpen" class="fixed inset-0 z-[100] lg:hidden">
       <div
-        ref="mobileOverlay"
-        class="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        @click="closeMobile"
+        class="absolute inset-0 bg-black/75 backdrop-blur-sm"
+        @click="mobileOpen = false"
       />
       <div
-        ref="mobilePanel"
-        class="absolute top-0 right-0 bottom-0 w-[85vw] max-w-[380px] bg-white shadow-2xl flex flex-col"
+        class="absolute top-0 right-0 bottom-0 w-[85vw] max-w-[360px] bg-[#0B0D14] border-l border-white/[0.08] shadow-2xl flex flex-col"
       >
-        <div class="mob-item flex items-center justify-between px-5 h-14 border-b border-border/40">
-          <span class="text-sm font-bold text-foreground">Menu</span>
-          <button class="p-2 rounded-lg hover:bg-muted/50 transition-colors" @click="closeMobile">
+        <div class="flex items-center justify-between px-5 h-16 border-b border-white/[0.08]">
+          <AppLogo />
+          <button
+            type="button"
+            class="p-2 rounded-lg text-zinc-300 hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label="Close"
+            @click="mobileOpen = false"
+          >
             <UIcon name="i-lucide-x" class="w-5 h-5" />
           </button>
         </div>
 
-        <div class="flex-1 overflow-y-auto px-5 py-3">
-          <NuxtLink to="/#portfolio" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
-            Project
+        <nav aria-label="Mobile" class="flex-1 overflow-y-auto px-5 py-3">
+          <NuxtLink
+            v-for="item in navItems"
+            :key="item.label"
+            :to="item.to"
+            class="block py-3.5 text-sm font-medium border-b border-white/[0.08] transition-colors"
+            :class="isActive(item) ? 'text-blue-400' : 'text-zinc-200 hover:text-white'"
+            @click="handleNavClick($event, item)"
+          >
+            {{ item.label }}
           </NuxtLink>
-          <NuxtLink to="/blog" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
-            Blog
-          </NuxtLink>
-          <NuxtLink to="/#support" class="mob-item block py-3.5 text-sm font-semibold text-foreground border-b border-border/30" @click="closeMobile">
-            Support
-          </NuxtLink>
-        </div>
+        </nav>
 
-        <div class="mob-item px-5 py-4 border-t border-border/40 flex items-center justify-between">
-          <span class="text-xs text-muted-foreground">&copy; Swarasa 2026</span>
+        <div class="px-5 py-4 border-t border-white/[0.08] flex items-center justify-between">
+          <span class="text-xs text-zinc-500">&copy; Orcanity 2026</span>
         </div>
       </div>
     </div>
@@ -146,10 +142,10 @@ nav a::after {
   left: 50%;
   width: 0;
   height: 2px;
-  background: var(--ui-color-primary);
+  background: #3B82F6;
   border-radius: 1px;
   transform: translateX(-50%);
-  transition: width 0.25s ease;
+  transition: width 0.2s ease;
 }
 
 nav a:hover::after {

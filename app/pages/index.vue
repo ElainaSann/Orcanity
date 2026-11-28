@@ -1,33 +1,29 @@
 <script setup lang="ts">
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import OrcanityBlueOcean from '@/components/OrcanityBlueOcean.vue'
+import OrcanityCommunityGrid from '@/components/OrcanityCommunityGrid.vue'
 import ImpactStats from '@/components/ImpactStats.vue'
 import BlogSection from '@/components/BlogSection.vue'
 import DownloadAppSection from '@/components/DownloadAppSection.vue'
 import SupportSection from '@/components/SupportSection.vue'
 import LocationSection from '@/components/LocationSection.vue'
 
-if (import.meta.client) {
-  gsap.registerPlugin(ScrollTrigger)
-}
-
 useSeoMeta({
-  title: 'Swarasa — Portfolio Website & Showcase Karya',
-  ogTitle: 'Swarasa — Portfolio Website & Showcase Karya',
-  description: 'Swarasa adalah portfolio showcase website yang menampilkan berbagai proyek website profesional — company profile, toko online, aplikasi web, dan lainnya.',
-  ogDescription: 'Swarasa adalah portfolio showcase website yang menampilkan berbagai proyek website profesional.',
-  ogUrl: 'https://karyasilo.vercel.app',
+  title: 'Orcanity — Portfolio Website & Showcase Karya',
+  ogTitle: 'Orcanity — Portfolio Website & Showcase Karya',
+  description: 'Orcanity adalah portfolio showcase website yang menampilkan berbagai proyek website profesional — company profile, toko online, aplikasi web, dan lainnya.',
+  ogDescription: 'Orcanity adalah portfolio showcase website yang menampilkan berbagai proyek website profesional.',
+  ogUrl: 'https://orcanity.vercel.app',
   ogType: 'website',
   twitterCard: 'summary_large_image',
-  twitterTitle: 'Swarasa — Portfolio Website & Showcase Karya',
-  twitterDescription: 'Swarasa: portfolio showcase website profesional.',
+  twitterTitle: 'Orcanity — Portfolio Website & Showcase Karya',
+  twitterDescription: 'Orcanity: portfolio showcase website profesional.'
 })
 
 const impactStats = [
   { value: '25+', label: 'Proyek Selesai' },
   { value: '15+', label: 'Klien Puas' },
   { value: '5+', label: 'Tahun Pengalaman' },
-  { value: '99%', label: 'Client Satisfaction' },
+  { value: '99%', label: 'Client Satisfaction' }
 ]
 
 const projects = [
@@ -36,210 +32,178 @@ const projects = [
     desc: 'Platform media sosial karya anak bangsa (Indonesia)',
     category: 'Social',
     icon: 'i-lucide-users',
-    link: '#'
+    link: '/products'
   },
   {
     title: 'Ajarin',
     desc: 'Platform edukasi & komunitas belajar online terintegrasi AI',
     category: 'Social',
     icon: 'i-lucide-users',
-    link: '#'
+    link: '/products'
   },
   {
     title: 'Ruang Berita',
     desc: 'Portal berita modern dengan loading cepat dan manajemen redaksi terpadu.',
     category: 'News',
     icon: 'i-lucide-newspaper',
-    link: '#'
+    link: '/blog/'
   },
   {
     title: 'Kabar Nusantara',
     desc: 'Media informasi daerah real-time dengan kategori berita lengkap dan responsif.',
     category: 'News',
     icon: 'i-lucide-newspaper',
-    link: '#'
+    link: '/blog/'
   },
   {
     title: 'Komunitas Kreatif',
     desc: 'Ruang kolaborasi kreator dan forum diskusi interaktif berbasis web.',
     category: 'Social',
     icon: 'i-lucide-users',
-    link: '#'
+    link: '/team/'
   },
   {
     title: 'Warta Digital',
     desc: 'Platform publikasi artikel, buletin, dan liputan teknologi terkini.',
     category: 'News',
     icon: 'i-lucide-newspaper',
-    link: '#'
+    link: '/blog/'
+  },
+  {
+    title: 'RunForMe (RFM)',
+    desc: 'Bahasa pemrograman sistem dengan Dimensional Units, borrow checker, polyglot 10 bahasa dalam satu berkas, Timeline Engine, dan backend LLVM.',
+    category: 'Teknologi',
+    icon: 'i-lucide-cpu',
+    link: '/products'
   }
 ]
 
 const categories = [
   { name: 'Social', icon: 'i-lucide-users' },
-  { name: 'News', icon: 'i-lucide-newspaper' }
+  { name: 'News', icon: 'i-lucide-newspaper' },
+  { name: 'Teknologi', icon: 'i-lucide-cpu' }
 ]
 
-const heroContainer = ref<HTMLElement | null>(null)
-const portfolioSection = ref<HTMLElement | null>(null)
 const filterCategory = ref<string | null>(null)
 
 const filteredProjects = computed(() => {
   if (!filterCategory.value) return projects
   return projects.filter(p => p.category === filterCategory.value)
 })
-
-onMounted(async () => {
-  await nextTick()
-
-  const ctx = gsap.context(() => {
-    if (heroContainer.value) {
-      gsap.to('.hero-blob', {
-        x: 'random(-80, 80)',
-        y: 'random(-80, 80)',
-        duration: 'random(8, 15)',
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        stagger: 2
-      })
-    }
-
-    if (portfolioSection.value) {
-      gsap.from('.portfolio-reveal', {
-        scrollTrigger: {
-          trigger: portfolioSection.value,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse'
-        },
-        y: 30,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.15,
-        ease: 'power2.out'
-      })
-    }
-  })
-
-  onUnmounted(() => ctx.revert())
-})
 </script>
 
 <template>
-  <main>
-    <div ref="heroContainer" class="relative overflow-hidden flex flex-col justify-start pt-8 md:pt-16 bg-white selection:bg-primary-500/30">
-      <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <div class="hero-blob absolute top-[-5%] left-[5%] w-[45%] h-[45%] bg-primary-500/10 blur-[130px] rounded-full mix-blend-multiply opacity-60" />
-        <div class="hero-blob absolute top-[0%] right-[5%] w-[35%] h-[35%] bg-red-500/10 blur-[110px] rounded-full opacity-40" />
-        <div class="hero-blob absolute bottom-[0%] left-[25%] w-[40%] h-[40%] bg-indigo-500/5 blur-[90px] rounded-full opacity-30" />
-        <div class="absolute inset-0 opacity-[0.08]" style="background-image: radial-gradient(circle, #EF4444 1px, transparent 1px); background-size: 28px 28px;" />
-      </div>
+  <main class="bg-[#06070B] text-zinc-100">
+    <div class="relative overflow-hidden border-b border-white/[0.08] bg-[#06070B] min-h-[540px] md:min-h-[620px] flex items-center">
+      <ClientOnly>
+        <OrcanityBlueOcean />
+      </ClientOnly>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#06070B]/70 via-[#06070B]/35 to-[#06070B]" />
 
-      <section class="relative z-10 px-8 sm:px-16 py-12 md:py-24 flex flex-col items-center text-center max-w-5xl mx-auto">
-        <div class="flex items-center gap-3 px-4 py-2 rounded-2xl bg-white/60 border border-gray-100 shadow-sm backdrop-blur-2xl mb-8">
-          <div class="flex items-center justify-center w-5 h-5 rounded-full bg-primary-500 text-white">
-            <UIcon name="i-lucide-sparkles" class="w-3 h-3" />
+      <section class="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 py-20 md:py-28">
+        <div class="max-w-3xl">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold tracking-[-0.035em] text-white leading-[1.04] mb-6">
+            Karya Nyata,<br />
+            Hasil Maksimal.
+          </h1>
+
+          <p class="text-sm sm:text-base md:text-lg text-zinc-300 max-w-xl mb-9 leading-relaxed">
+            Orcanity merancang dan membangun website company profile, toko online, serta sistem informasi terpadu dengan arsitektur web terukur.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="#portfolio"
+              class="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-zinc-950 text-sm font-semibold rounded-lg hover:bg-blue-500 hover:text-white transition-colors"
+            >
+              <span>Lihat Karya</span>
+              <UIcon name="i-lucide-arrow-down" class="w-4 h-4" />
+            </a>
+            <NuxtLink
+              to="/products"
+              class="inline-flex items-center gap-2 px-5 py-2.5 border border-white/15 bg-[#0B0E17]/80 text-zinc-200 text-sm font-medium rounded-lg hover:border-blue-500/60 hover:text-white transition-colors"
+            >
+              <span>Explore Products</span>
+            </NuxtLink>
           </div>
-          <span class="text-[10px] md:text-xs font-semibold tracking-tight text-gray-900 uppercase">
-            Portfolio Showcase
-          </span>
-        </div>
-
-        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-primary-500 leading-[1.05] mb-6 font-sans">
-          Karya Nyata,<br />
-          <span class="text-gray-900">Hasil Maksimal.</span>
-        </h1>
-
-        <p class="text-sm md:text-base lg:text-lg text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
-          Selamat datang di Swarasa &mdash; portfolio yang menampilkan berbagai proyek website profesional yang telah saya buat. Dari company profile, toko online, hingga sistem informasi terpadu.
-        </p>
-
-        <div class="flex flex-wrap justify-center gap-4">
-          <a
-            href="#portfolio"
-            class="px-8 py-3 bg-primary-500 text-white text-sm font-bold rounded-2xl shadow-xl transition-all hover:scale-105 hover:bg-primary-600 active:scale-95"
-          >
-            Lihat Karya
-          </a>
         </div>
       </section>
     </div>
 
     <ImpactStats :stats="impactStats" />
 
-    <section id="portfolio" ref="portfolioSection" class="py-20 md:py-28 bg-white border-b border-zinc-200">
+    <OrcanityCommunityGrid id="community-grid" />
+
+    <section id="portfolio" class="py-20 md:py-28 bg-[#06070B] border-b border-white/[0.08] scroll-mt-16">
       <div class="max-w-7xl mx-auto px-5 sm:px-8">
-        <!-- Header -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
-          <div class="portfolio-reveal">
-            <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-zinc-950 leading-[1.08] mb-3">
+          <div>
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.025em] text-white leading-[1.1] mb-3">
               Apa yang telah kami<br />
               kembangkan?
             </h2>
-            <p class="text-sm text-zinc-600 max-w-xl leading-relaxed">
-              perangkat lunak yang dapat Anda gunakan dan kembangkan bersama komunitas kami secara bebas dan gratis..
+            <p class="text-sm text-zinc-400 max-w-xl leading-relaxed">
+              Perangkat lunak yang dapat Anda gunakan dan kembangkan bersama komunitas Orcanity.
             </p>
           </div>
 
           <button
-            class="portfolio-reveal self-start md:self-auto px-6 py-2.5 rounded-full border border-zinc-300 text-xs font-bold text-zinc-950 hover:bg-zinc-950 hover:text-white hover:border-zinc-950 transition-colors cursor-pointer shrink-0"
+            type="button"
+            class="self-start md:self-auto px-5 py-2 rounded-lg border border-white/15 text-xs font-semibold text-white hover:bg-blue-600 hover:border-blue-600 transition-colors cursor-pointer shrink-0"
             @click="filterCategory = null"
           >
             Tampilkan Semua
           </button>
         </div>
 
-        <!-- Terminal / Explorer Grid (Light Black & White) -->
-        <div class="portfolio-reveal border border-zinc-200 bg-white">
-          <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] lg:divide-x divide-zinc-200">
-            <!-- Left Sidebar (Desktop only) -->
+        <div class="border border-white/[0.08] bg-[#0B0D14] rounded-xl overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] lg:divide-x divide-white/[0.08]">
             <aside class="hidden lg:flex flex-col">
-              <div class="h-12 px-5 flex items-center gap-2.5 border-b border-zinc-200 text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-700">
-                <UIcon name="i-lucide-list-filter" class="w-3.5 h-3.5 text-zinc-950" />
+              <div class="h-12 px-5 flex items-center gap-2.5 border-b border-white/[0.08] text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-300">
+                <UIcon name="i-lucide-list-filter" class="w-3.5 h-3.5 text-blue-400" />
                 <span>EXPLORE</span>
               </div>
 
-              <div class="px-5 pt-8 pb-4">
-                <h3 class="text-xl font-bold tracking-tight text-zinc-950">Categories</h3>
+              <div class="px-5 pt-7 pb-4">
+                <h3 class="text-lg font-semibold tracking-tight text-white">Categories</h3>
               </div>
 
-              <div class="flex flex-col border-t border-zinc-200 divide-y divide-zinc-200">
+              <div class="flex flex-col border-t border-white/[0.08] divide-y divide-white/[0.08]">
                 <button
-                  class="group w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-semibold transition-colors cursor-pointer"
-                  :class="filterCategory === null ? 'bg-red-500 text-white' : 'bg-white text-zinc-700 hover:bg-red-50 hover:text-red-600'"
+                  type="button"
+                  class="group w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-medium transition-colors cursor-pointer"
+                  :class="filterCategory === null ? 'bg-blue-600 text-white' : 'bg-[#0B0D14] text-zinc-400 hover:bg-blue-500/10 hover:text-blue-400'"
                   @click="filterCategory = null"
                 >
-                  <UIcon name="i-lucide-layout-grid" class="w-4 h-4 shrink-0 transition-colors" :class="filterCategory === null ? 'text-white' : 'text-zinc-500 group-hover:text-red-500'" />
+                  <UIcon name="i-lucide-layout-grid" class="w-4 h-4 shrink-0 transition-colors" :class="filterCategory === null ? 'text-white' : 'text-zinc-500 group-hover:text-blue-400'" />
                   <span>Semua</span>
                 </button>
                 <button
                   v-for="cat in categories"
                   :key="cat.name"
-                  class="group w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-semibold transition-colors cursor-pointer"
-                  :class="filterCategory === cat.name ? 'bg-red-500 text-white' : 'bg-white text-zinc-700 hover:bg-red-50 hover:text-red-600'"
+                  type="button"
+                  class="group w-full px-5 py-3.5 flex items-center gap-3 text-left text-sm font-medium transition-colors cursor-pointer"
+                  :class="filterCategory === cat.name ? 'bg-blue-600 text-white' : 'bg-[#0B0D14] text-zinc-400 hover:bg-blue-500/10 hover:text-blue-400'"
                   @click="filterCategory = cat.name"
                 >
-                  <UIcon :name="cat.icon" class="w-4 h-4 shrink-0 transition-colors" :class="filterCategory === cat.name ? 'text-white' : 'text-zinc-500 group-hover:text-red-500'" />
+                  <UIcon :name="cat.icon" class="w-4 h-4 shrink-0 transition-colors" :class="filterCategory === cat.name ? 'text-white' : 'text-zinc-500 group-hover:text-blue-400'" />
                   <span>{{ cat.name }}</span>
                 </button>
               </div>
             </aside>
 
-            <!-- Right List -->
             <div class="flex flex-col min-w-0">
-              <!-- Top Bar (Desktop & Mobile) -->
-              <div class="min-h-12 px-4 sm:px-6 py-2.5 lg:py-0 flex items-center justify-between gap-4 border-b border-zinc-200 overflow-x-auto">
+              <div class="min-h-12 px-4 sm:px-6 py-2.5 lg:py-0 flex items-center justify-between gap-4 border-b border-white/[0.08] overflow-x-auto">
                 <div class="flex items-center gap-3 sm:gap-4 shrink-0">
-                  <div class="flex items-center gap-2 text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-950 shrink-0">
-                    <UIcon name="i-lucide-list-filter" class="w-3.5 h-3.5 text-zinc-950" />
-                    <span>TERMINAL</span>
-                  </div>
+                  <span class="hidden lg:inline text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-300 shrink-0">
+                    {{ filterCategory || 'Semua Proyek' }}
+                  </span>
 
-                  <!-- Mobile Category Pills -->
                   <div class="flex lg:hidden items-center gap-1.5">
                     <button
+                      type="button"
                       class="px-3.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer"
-                      :class="filterCategory === null ? 'bg-red-500 text-white' : 'text-zinc-600 hover:bg-red-50 hover:text-red-600'"
+                      :class="filterCategory === null ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-blue-500/15 hover:text-blue-400'"
                       @click="filterCategory = null"
                     >
                       Semua
@@ -247,8 +211,9 @@ onMounted(async () => {
                     <button
                       v-for="cat in categories"
                       :key="cat.name"
+                      type="button"
                       class="px-3.5 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer"
-                      :class="filterCategory === cat.name ? 'bg-red-500 text-white' : 'text-zinc-600 hover:bg-red-50 hover:text-red-600'"
+                      :class="filterCategory === cat.name ? 'bg-blue-600 text-white' : 'text-zinc-400 hover:bg-blue-500/15 hover:text-blue-400'"
                       @click="filterCategory = cat.name"
                     >
                       {{ cat.name }}
@@ -259,37 +224,34 @@ onMounted(async () => {
                 <span class="hidden lg:inline text-xs font-mono text-zinc-500 shrink-0">{{ filteredProjects.length }} updates</span>
               </div>
 
-              <!-- Project Rows -->
-              <div class="divide-y divide-zinc-200">
-                <a
+              <div class="divide-y divide-white/[0.08]">
+                <NuxtLink
                   v-for="(project, i) in filteredProjects"
                   :key="project.title"
-                  :href="project.link"
-                  class="group flex items-stretch justify-between hover:bg-zinc-50 transition-colors"
+                  :to="project.link"
+                  class="group flex items-stretch justify-between hover:bg-blue-500/[0.05] transition-colors"
                 >
                   <div class="flex items-start lg:items-center gap-4 px-4 sm:px-6 py-4 sm:py-5 flex-1 min-w-0">
-                    <span class="w-7 h-7 rounded-full border border-zinc-200 bg-zinc-100 text-zinc-900 group-hover:bg-zinc-950 group-hover:text-white group-hover:border-zinc-950 flex items-center justify-center text-xs font-bold shrink-0 transition-colors mt-0.5 lg:mt-0">
+                    <span class="w-7 h-7 rounded-full border border-white/15 bg-[#121622] text-zinc-200 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 flex items-center justify-center text-xs font-bold shrink-0 transition-colors mt-0.5 lg:mt-0">
                       {{ i + 1 }}
                     </span>
                     <div class="min-w-0 flex-1">
-                      <p class="text-sm md:text-[15px] text-zinc-900 font-medium leading-snug">
-                        <span class="font-bold text-zinc-950">{{ project.title }}</span> — {{ project.desc }}
+                      <p class="text-sm md:text-[15px] text-zinc-300 font-medium leading-snug">
+                        <span class="font-bold text-white">{{ project.title }}</span> — {{ project.desc }}
                       </p>
-                      <!-- Mobile Category Label -->
-                      <span class="mt-1.5 inline-block lg:hidden text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">
+                      <span class="mt-1.5 inline-block lg:hidden text-[10px] font-mono font-bold uppercase tracking-wider text-blue-400">
                         {{ project.category }}
                       </span>
                     </div>
                   </div>
 
-                  <!-- Desktop Category Column -->
-                  <div class="hidden lg:flex items-center gap-2.5 w-44 px-6 border-l border-zinc-200 shrink-0">
-                    <UIcon :name="project.icon" class="w-3.5 h-3.5 text-zinc-950 shrink-0" />
-                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-950">
+                  <div class="hidden lg:flex items-center gap-2.5 w-44 px-6 border-l border-white/[0.08] shrink-0">
+                    <UIcon :name="project.icon" class="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                    <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-200">
                       {{ project.category }}
                     </span>
                   </div>
-                </a>
+                </NuxtLink>
               </div>
             </div>
           </div>
@@ -297,7 +259,7 @@ onMounted(async () => {
       </div>
     </section>
 
-    <DownloadAppSection />
+    <DownloadAppSection id="ecosystem" />
 
     <BlogSection />
 
@@ -309,7 +271,7 @@ onMounted(async () => {
 
 <style scoped>
 ::selection {
-  background: rgba(239, 68, 68, 0.3);
+  background: rgba(59, 130, 246, 0.35);
   color: inherit;
 }
 </style>
