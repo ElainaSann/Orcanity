@@ -13,7 +13,7 @@ User-agent: Googlebot
 Allow: /
 Allow: /docs/
 Allow: /blog/
-Allow: /pricing
+Allow: /community
 Allow: /team
 Allow: /changelog
 
