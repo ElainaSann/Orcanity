@@ -9,37 +9,6 @@ useSeoMeta({
 
 const team = [
   {
-    name: 'Kin You',
-    role: 'Frontend Enginner',
-    experience: 'Never Say Never',
-    avatar: './team/Tsumugi.jpg',
-    fallbackAvatar: 'https://ui-avatars.com/api/?name=Rakit+Dev&background=2563eb&color=fff&size=200&bold=true',
-    bio: 'Membangun produk digital dari nol hingga production. Spesialis web modern dan arsitektur server.',
-    stacks: [
-      { name: 'TypeScript', icon: 'i-simple-icons-typescript', color: '#3178C6' },
-      { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs', color: '#42B883' },
-      { name: 'Nuxt.js', icon: 'i-simple-icons-nuxtdotjs', color: '#00DC82' },
-      { name: 'JavaScript', icon: 'i-simple-icons-javascript', color: '#F7DF1E' },
-      { name: 'Next.js', icon: 'i-simple-icons-nextdotjs', color: '#FFFFFF' }
-    ]
-  },
-  {
-    name: 'Chandra',
-    role: 'Founder & Developer',
-    experience: '2+ tahun pengalaman',
-    avatar: './blog/kucing.jpeg',
-    fallbackAvatar: 'https://ui-avatars.com/api/?name=Web+Engineer&background=2563eb&color=fff&size=200&bold=true',
-    bio: 'Spesialis UI/UX dan performa frontend. Memastikan setiap pixel tampil sempurna di semua perangkat.',
-    stacks: [
-      { name: 'JavaScript', icon: 'i-simple-icons-javascript', color: '#F7DF1E' },
-      { name: 'Next.js', icon: 'i-simple-icons-nextdotjs', color: '#FFFFFF' },
-      { name: 'React Native', icon: 'i-simple-icons-react', color: '#61DAFB' },
-      { name: 'Angular', icon: 'i-simple-icons-angular', color: '#DD0031' },
-      { name: 'NestJS', icon: 'i-simple-icons-nestjs', color: '#E0234E' },
-      { name: 'Flutter', icon: 'i-simple-icons-flutter', color: '#02569B' }
-    ]
-  },
-  {
     name: 'Silo Kusuma',
     role: 'Backend & DevOps Engineer',
     experience: '2+ tahun pengalaman',
@@ -53,33 +22,6 @@ const team = [
       { name: 'Python', icon: 'i-simple-icons-python', color: '#3776AB' },
       { name: 'PHP', icon: 'i-simple-icons-php', color: '#777BB4' },
       { name: 'TypeScript', icon: 'i-simple-icons-typescript', color: '#3178C6' }
-    ]
-  },
-  {
-    name: 'Nizam',
-    role: 'CI / CD',
-    experience: '2+ tahun pengalaman',
-    avatar: 'https://avatars.githubusercontent.com/u/webcraftidng?v=4',
-    fallbackAvatar: 'https://ui-avatars.com/api/?name=Backend+Dev&background=1d4ed8&color=fff&size=200&bold=true',
-    bio: 'Merancang arsitektur backend yang scalable dan reliable. Ahli dalam deployment dan optimasi server.',
-    stacks: [
-      { name: 'ASP.NET', icon: 'i-simple-icons-dotnet', color: '#512BD4' },
-      { name: 'TypeScript', icon: 'i-simple-icons-typescript', color: '#3178C6' }
-    ]
-  },
-  {
-    name: 'Nafi',
-    role: 'UI/UX Designer',
-    experience: '1+ tahun pengalaman',
-    avatar: './team/nafi.jpg',
-    fallbackAvatar: 'https://ui-avatars.com/api/?name=Nafi&background=2563eb&color=fff&size=200&bold=true',
-    bio: 'Fokus menciptakan tampilan antarmuka yang nyaman digunakan, dan memiliki identitas visual yang kuat.',
-    stacks: [
-      { name: 'Figma', icon: 'i-simple-icons-figma', color: '#F24E1E' },
-      { name: 'Adobe XD', icon: 'i-simple-icons-adobexd', color: '#FF61F6' },
-      { name: 'TailwindCSS', icon: 'i-simple-icons-tailwindcss', color: '#06B6D4' },
-      { name: 'Vue.js', icon: 'i-simple-icons-vuedotjs', color: '#42B883' },
-      { name: 'Nuxt.js', icon: 'i-simple-icons-nuxtdotjs', color: '#00DC82' }
     ]
   },
   {
@@ -142,7 +84,7 @@ const onImgError = (idx: number) => {
 
     <section class="py-20 px-6">
       <UContainer>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.08] border border-white/[0.08] rounded-2xl overflow-hidden">
           <div
             v-for="(member, idx) in team"
             :key="member.name"
@@ -232,14 +174,6 @@ const onImgError = (idx: number) => {
             Kami selalu terbuka untuk proyek baru dan kolaborasi menarik. Hubungi tim Orcanity dan ceritakan kebutuhan Anda.
           </p>
           <div class="flex items-center gap-4">
-            <NuxtLink
-              to="https://wa.me/6283160325595"
-              target="_blank"
-              class="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 text-white text-sm font-bold rounded-xl hover:bg-blue-500 transition-colors"
-            >
-              <UIcon name="i-simple-icons-whatsapp" class="w-4 h-4" />
-              Hubungi Kami
-            </NuxtLink>
             <NuxtLink
               to="/pricing"
               class="inline-flex items-center gap-2 px-5 py-2.5 border border-white/15 text-zinc-200 text-sm font-bold rounded-xl hover:border-blue-500 transition-colors"

@@ -20,9 +20,9 @@ const ecosystemItems = [
   },
   {
     id: 'cloud-infra',
-    name: 'Orcanity Cloud',
+    name: 'Postquily',
     icon: 'i-lucide-cloud',
-    desc: 'Infrastruktur server dan deployment yang handal dan aman untuk menjaga stabilitas seluruh layanan digital Anda.'
+    desc: 'Platform social media dengan wajah yang baru, memungkinkan interaksi sosial anda semakin lebih dekat'
   },
   {
     id: 'data-engine',

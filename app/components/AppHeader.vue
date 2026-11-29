@@ -70,14 +70,6 @@ onUnmounted(() => {
         </nav>
 
         <div class="flex items-center gap-2">
-          <NuxtLink
-            to="/#support"
-            class="hidden lg:inline-flex items-center px-3.5 py-1.5 border border-white/15 bg-[#0D111A] text-xs font-medium text-zinc-200 hover:border-blue-500/60 hover:text-white transition-colors"
-            @click="handleNavClick($event, { to: '/#support', hash: '#support' })"
-          >
-            Hubungi Kami
-          </NuxtLink>
-
           <button
             type="button"
             class="lg:hidden p-2 text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"

@@ -22,10 +22,10 @@ const products = [
     desc: 'Sistem desain antarmuka yang konsisten dan responsif di berbagai perangkat.'
   },
   {
-    name: 'Orcanity Cloud',
+    name: 'Postquily',
     category: 'Infrastructure',
     icon: 'i-lucide-cloud',
-    desc: 'Infrastruktur server dan deployment handal untuk menjaga stabilitas layanan digital.'
+    desc: 'Platform social media dengan wajah yang baru, memungkinkan interaksi sosial anda semakin lebih dekat'
   },
   {
     name: 'Orcanity Data',
@@ -55,14 +55,7 @@ const products = [
 
       <UContainer class="relative z-10">
         <div class="max-w-4xl">
-          <div class="flex items-center gap-2.5 mb-6">
-            <span class="w-1.5 h-1.5 rounded-full bg-blue-500" />
-            <span class="text-[11px] font-mono font-bold uppercase tracking-[0.22em] text-zinc-300">
-              PRODUCTS
-            </span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-6">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold tracking-[-0.035em] text-white leading-[1.04] mb-6">
             Find <span class="text-blue-400">Orcanity</span> products and tools for building
           </h1>
 

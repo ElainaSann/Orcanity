@@ -46,7 +46,7 @@ onMounted(async () => {
     <UContainer>
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div class="blog-reveal max-w-2xl">
-          <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          <h2 class="text-4xl md:text-5xl font-semibold tracking-[-0.035em] text-white leading-[1.04]">
             Blog &amp; <br class="hidden md:block" /> Informasi Terbaru
           </h2>
         </div>
