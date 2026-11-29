@@ -301,7 +301,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="relative w-full aspect-[4/3] rounded-2xl border border-white/[0.08] bg-[#080B14] overflow-hidden">
+  <div class="relative w-full aspect-[4/3]">
     <div
       ref="containerRef"
       class="w-full h-full pointer-events-none"
