@@ -1,3 +1,5 @@
+const isVercel = Boolean(process.env.VERCEL)
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -47,9 +49,8 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-07-11',
 
   nitro: {
-    output: {
-      dir: process.env.NUXT_NITRO_OUT || '.output'
-    },
+    ...(isVercel ? { preset: 'static' } : {}),
+    ...(process.env.NUXT_NITRO_OUT ? { output: { dir: process.env.NUXT_NITRO_OUT } } : {}),
     prerender: {
       routes: []
     }

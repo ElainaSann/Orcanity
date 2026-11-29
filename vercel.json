@@ -1,4 +1,6 @@
 {
+  "buildCommand": "pnpm run generate",
+  "outputDirectory": ".output/public",
   "headers": [
     {
       "source": "/(.*)",
