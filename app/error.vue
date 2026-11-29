@@ -31,9 +31,9 @@ const links = [{
   icon: 'i-lucide-book',
   to: '/docs/getting-started'
 }, {
-  label: 'Pricing',
-  icon: 'i-lucide-credit-card',
-  to: '/pricing'
+  label: 'Community',
+  icon: 'i-lucide-users',
+  to: '/community'
 }, {
   label: 'Blog',
   icon: 'i-lucide-pencil',
