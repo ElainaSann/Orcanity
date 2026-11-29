@@ -9,7 +9,7 @@ const navItems = [
   { label: 'Products', to: '/products', match: '/products' },
   { label: 'Team', to: '/team/', match: '/team' },
   { label: 'Blog', to: '/blog/', match: '/blog' },
-  { label: 'Pricing', to: '/pricing', match: '/pricing' },
+  { label: 'Community', to: '/community', match: '/community' },
   { label: 'Support', to: '/#support', hash: '#support' }
 ]
 
