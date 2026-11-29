@@ -6,7 +6,7 @@ const columns = [
       { label: 'Semua Proyek', to: '/#portfolio' },
       { label: 'Ekosistem', to: '/#ecosystem' },
       { label: 'Products', to: '/products' },
-      { label: 'Pricing', to: '/pricing' }
+      { label: 'Community', to: '/community' }
     ]
   },
   {
