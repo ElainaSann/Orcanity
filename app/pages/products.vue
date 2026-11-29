@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ProductsBitGridBg from '@/components/ProductsBitGridBg.vue'
+
 useSeoMeta({
   title: 'Products — Orcanity',
   ogTitle: 'Products — Orcanity',
@@ -49,10 +51,7 @@ const products = [
 <template>
   <main class="bg-[#06070B] text-zinc-100 min-h-screen">
     <section class="relative overflow-hidden bg-[#06070B] border-b border-white/[0.08] pt-24 pb-20 md:pt-32 md:pb-28">
-      <div class="pointer-events-none absolute inset-0 overflow-hidden">
-        <div class="absolute -top-24 right-[-5%] w-[520px] h-[520px] rounded-full bg-blue-600/20 blur-[120px]" />
-        <div class="absolute bottom-[-80px] right-[18%] w-[300px] h-[220px] rounded-full bg-sky-500/15 blur-[90px]" />
-      </div>
+      <ProductsBitGridBg />
 
       <UContainer class="relative z-10">
         <div class="max-w-4xl">

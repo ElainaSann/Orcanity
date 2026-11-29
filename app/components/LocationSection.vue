@@ -1,20 +1,29 @@
 <script setup lang="ts">
-const communities = [
+const communities: Array<{
+  name: string
+  desc: string
+  members: string
+  banner: string
+  icon?: string
+  iconImage?: string
+  badgeClass: string
+  link: string
+}> = [
   {
-    name: 'o/orcanity',
+    name: 'Orcanity Community',
     desc: 'All things Orcanity',
     members: '+12.5K members',
     banner: '/blog/nuxt.png',
-    icon: 'i-lucide-sparkles',
+    iconImage: '/icon-wa.jpg',
     badgeClass: 'bg-white/10 text-white border-white/15',
     link: '/team/'
   },
   {
-    name: 'o/orcanitycommunity',
+    name: 'Republic Orcanity',
     desc: 'Diskusi produk & kolaborasi',
     members: '+8.4K members',
     banner: '/blog/stack.png',
-    icon: 'i-lucide-users',
+    iconImage: '/icon-discord.jpg',
     badgeClass: 'bg-[#0E1320] text-blue-400 border-blue-500/30',
     link: '/products'
   },
@@ -63,10 +72,17 @@ const communities = [
 
           <div class="flex items-start gap-4 mt-5">
             <div
-              class="w-14 h-14 rounded-xl border flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5"
+              class="w-14 h-14 rounded-xl border flex items-center justify-center shrink-0 overflow-hidden transition-transform duration-300 group-hover:-translate-y-0.5"
               :class="item.badgeClass"
             >
-              <UIcon :name="item.icon" class="w-7 h-7" />
+              <img
+                v-if="item.iconImage"
+                :src="item.iconImage"
+                :alt="item.name"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              <UIcon v-else-if="item.icon" :name="item.icon" class="w-7 h-7" />
             </div>
 
             <div class="min-w-0">

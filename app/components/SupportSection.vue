@@ -196,14 +196,7 @@ onMounted(async () => {
         </div>
 
         <div class="lg:col-span-6 support-reveal">
-          <ClientOnly>
-            <IndonesiaNetworkMap />
-            <template #fallback>
-              <div class="w-full aspect-[4/3] rounded-2xl border border-white/[0.08] bg-[#0B0E17] flex items-center justify-center text-xs font-mono text-zinc-400">
-                Loading 3D Network Map...
-              </div>
-            </template>
-          </ClientOnly>
+          <IndonesiaNetworkMap />
         </div>
       </div>
     </UContainer>

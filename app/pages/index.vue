@@ -121,7 +121,7 @@ const filteredProjects = computed(() => {
             </a>
             <NuxtLink
               to="/products"
-              class="inline-flex items-center gap-2 px-5 py-2.5 border border-white/15 bg-[#0B0E17]/80 text-zinc-200 text-sm font-medium rounded-lg hover:border-blue-500/60 hover:text-white transition-colors"
+              class="inline-flex items-center gap-2 px-5 py-2.5 border border-white/15 bg-[#0B0E17]/80 text-zinc-200 text-sm font-medium rounded-lg hover:bg-blue-500 hover:border-blue-500 hover:text-white transition-colors"
             >
               <span>Explore Products</span>
             </NuxtLink>
@@ -156,7 +156,7 @@ const filteredProjects = computed(() => {
           </button>
         </div>
 
-        <div class="border border-white/[0.08] bg-[#0B0D14] rounded-xl overflow-hidden">
+        <div class="border border-white/[0.08] bg-[#0B0D14] rounded-none overflow-hidden">
           <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] lg:divide-x divide-white/[0.08]">
             <aside class="hidden lg:flex flex-col">
               <div class="h-12 px-5 flex items-center gap-2.5 border-b border-white/[0.08] text-[11px] font-mono font-bold uppercase tracking-widest text-zinc-300">

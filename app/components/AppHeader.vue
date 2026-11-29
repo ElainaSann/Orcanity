@@ -49,9 +49,9 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#06070B]/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto border-x border-white/[0.08]">
-      <div class="flex items-center justify-between h-16 px-5 sm:px-6">
+  <header class="sticky top-3 sm:top-4 z-50 w-full px-3 sm:px-5 pt-3 sm:pt-4 pointer-events-none">
+    <div class="max-w-7xl mx-auto pointer-events-auto border border-white/[0.12] bg-[#06070B]/95 backdrop-blur-md shadow-2xl shadow-black/60">
+      <div class="flex items-center justify-between h-14 sm:h-16 px-5 sm:px-6">
         <NuxtLink to="/" class="shrink-0 flex items-center gap-3">
           <AppLogo class="h-8 w-auto" />
         </NuxtLink>
@@ -61,7 +61,7 @@ onUnmounted(() => {
             v-for="item in navItems"
             :key="item.label"
             :to="item.to"
-            class="relative text-[13px] font-medium px-4 h-16 flex items-center transition-colors duration-150"
+            class="relative text-[13px] font-medium px-4 h-14 sm:h-16 flex items-center transition-colors duration-150"
             :class="isActive(item) ? 'text-white' : 'text-zinc-400 hover:text-white'"
             @click="handleNavClick($event, item)"
           >
@@ -72,7 +72,7 @@ onUnmounted(() => {
         <div class="flex items-center gap-2">
           <NuxtLink
             to="/#support"
-            class="hidden lg:inline-flex items-center px-3.5 py-1.5 rounded-lg border border-white/15 bg-[#0D111A] text-xs font-medium text-zinc-200 hover:border-blue-500/60 hover:text-white transition-colors"
+            class="hidden lg:inline-flex items-center px-3.5 py-1.5 border border-white/15 bg-[#0D111A] text-xs font-medium text-zinc-200 hover:border-blue-500/60 hover:text-white transition-colors"
             @click="handleNavClick($event, { to: '/#support', hash: '#support' })"
           >
             Hubungi Kami
@@ -80,7 +80,7 @@ onUnmounted(() => {
 
           <button
             type="button"
-            class="lg:hidden p-2 rounded-lg text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"
+            class="lg:hidden p-2 text-zinc-200 hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Menu"
             :aria-expanded="mobileOpen"
             @click="mobileOpen = true"

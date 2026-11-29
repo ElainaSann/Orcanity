@@ -250,36 +250,7 @@ onMounted(() => {
   const pulsePoints = new THREE.Points(pulseGeo, pulseMat)
   mapGroup.add(pulsePoints)
 
-  let isDragging = false
-  let prevX = 0
-  let prevY = 0
-  let targetRotY = 0
-  let targetRotX = -0.18
-
-  const onPointerDown = (e: PointerEvent) => {
-    isDragging = true
-    prevX = e.clientX
-    prevY = e.clientY
-  }
-
-  const onPointerMove = (e: PointerEvent) => {
-    if (!isDragging) return
-    const dx = e.clientX - prevX
-    const dy = e.clientY - prevY
-    prevX = e.clientX
-    prevY = e.clientY
-    targetRotY = THREE.MathUtils.clamp(targetRotY + dx * 0.006, -0.55, 0.55)
-    targetRotX = THREE.MathUtils.clamp(targetRotX + dy * 0.006, -0.55, 0.25)
-  }
-
-  const onPointerUp = () => {
-    isDragging = false
-  }
-
   const domEl = renderer.domElement
-  domEl.addEventListener('pointerdown', onPointerDown)
-  window.addEventListener('pointermove', onPointerMove)
-  window.addEventListener('pointerup', onPointerUp)
 
   resizeObserver = new ResizeObserver((entries) => {
     for (const entry of entries) {
@@ -300,12 +271,7 @@ onMounted(() => {
     animationFrameId = requestAnimationFrame(animate)
     const elapsed = clock.getElapsedTime()
 
-    if (!isDragging) {
-      targetRotY = Math.sin(elapsed * 0.45) * 0.14
-    }
-
-    mapGroup.rotation.y += (targetRotY - mapGroup.rotation.y) * 0.06
-    mapGroup.rotation.x += (targetRotX - mapGroup.rotation.x) * 0.06
+    mapGroup.rotation.y = Math.sin(elapsed * 0.35) * 0.18
 
     pulseRings.forEach((ring, i) => {
       const scale = 1 + Math.sin(elapsed * 2.5 + i * 0.5) * 0.25
@@ -327,9 +293,6 @@ onMounted(() => {
 
   onUnmounted(() => {
     if (animationFrameId !== null) cancelAnimationFrame(animationFrameId)
-    domEl.removeEventListener('pointerdown', onPointerDown)
-    window.removeEventListener('pointermove', onPointerMove)
-    window.removeEventListener('pointerup', onPointerUp)
     resizeObserver?.disconnect()
     renderer?.dispose()
     if (domEl.parentNode === el) el.removeChild(domEl)
@@ -341,7 +304,7 @@ onMounted(() => {
   <div class="relative w-full aspect-[4/3] rounded-2xl border border-white/[0.08] bg-[#080B14] overflow-hidden">
     <div
       ref="containerRef"
-      class="w-full h-full cursor-grab active:cursor-grabbing"
+      class="w-full h-full pointer-events-none"
     />
   </div>
 </template>
