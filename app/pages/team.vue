@@ -174,10 +174,10 @@ const onImgError = (idx: number) => {
           </p>
           <div class="flex items-center gap-4">
             <NuxtLink
-              to="/pricing"
+              to="/community"
               class="inline-flex items-center gap-2 px-5 py-2.5 border border-white/15 text-zinc-200 text-sm font-bold rounded-xl hover:border-blue-500 transition-colors"
             >
-              Lihat Harga
+              Gabung Komunitas
               <UIcon name="i-lucide-arrow-right" class="w-3.5 h-3.5" />
             </NuxtLink>
           </div>
