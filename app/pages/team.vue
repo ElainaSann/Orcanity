@@ -69,7 +69,6 @@ const onImgError = (idx: number) => {
     <section class="pt-32 pb-20 px-6">
       <UContainer>
         <div class="max-w-2xl">
-          <p class="text-xs font-mono font-bold uppercase tracking-[0.3em] text-blue-400 mb-6">Tim Kami</p>
           <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white leading-[1.05] mb-6">
             Tentang<br />Orcanity.
           </h1>
